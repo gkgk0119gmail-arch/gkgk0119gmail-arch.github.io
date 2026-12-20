@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yunsang Nam projects</title>
+<meta name="claude:search" content="A personal robotics portfolio site with a projects gallery and one page per project. Each project opens with an animated dark panel and tells the story with photos, videos and clean interactive charts of measured results. Covers a search-and-rescue quadruped, a zero-shot pick-and-place robot arm and a real-time safety co-processor for an autonomous race car. Similar to a personal homepage or engineering portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#17181b,#ececef);--mute:light-dark(#6b6e76,#9a9ca5);--line:light-dark(#e7e7ea,#25262b);--soft:light-dark(#f3f3f5,#18191d);--acc:light-dark(#e2531a,#ff7a45);--blue:light-dark(#2563eb,#6b9bff);--panel:#0c0d10;--serif:"Newsreader",Georgia,"Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px,4vw)}
+.prose{max-width:640px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.crumb{font-weight:600;text-decoration:none;white-space:nowrap}.crumb span{color:var(--mute);font-weight:500}
+header nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+header nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}
+header nav a:hover,header nav a.on{color:var(--ink)}
+</style>
+<header><div class="wrap">
+  <a class="crumb" href="#projects" id="crumb">yunsang<span>/projects</span></a>
+  <nav>
+    <a href="#projects" class="on" id="np">Projects</a>
+    <a href="#publications" id="nb">Publications</a>
+    <a href="https://github.com/gkgk0119gmail-arch">GitHub</a>
+    <a href="https://www.linkedin.com/in/yunsang-nam-robotics">LinkedIn</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+.top{padding:56px 0 28px}
+.top h1{font-size:clamp(44px,7vw,72px);letter-spacing:-.01em}
+.top p{color:var(--mute);font-size:19px;margin:10px 0 0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 30px}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--mute);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.search input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;border:0;background:var(--soft);color:var(--ink);border-radius:999px;padding:10px 18px 10px 42px;min-height:48px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:40px 28px;padding-bottom:80px}
+.card .pic{display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--panel);position:relative}
+.card .pic canvas,.card .pic>div{position:absolute;inset:0;width:100%;height:100%}
+.card h3{font-family:Inter,sans-serif;font-size:18px;font-weight:600;margin:16px 0 4px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;row-gap:2px}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.card .tag{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
+.card p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+.grid.list{grid-template-columns:1fr;gap:0}
+.grid.list .card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.grid.list .card h3{margin-top:0}
+@media(max-width:560px){.grid.list .card{grid-template-columns:1fr}}
+.empty{color:var(--mute);padding:40px 0}
+</style>
+
+<style>
+.hero{margin:20px auto 0;max-width:1240px;padding:0 max(12px,2vw)}
+.panel{background:radial-gradient(120% 90% at 100% 0%,#13312e 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#221a2e 0%,transparent 60%),var(--panel);color:#e9eaee;border-radius:20px;overflow:hidden;position:relative}
+.panel .jit{}
+.panel.tall{height:clamp(340px,52vw,640px)}
+.panel canvas{position:absolute;inset:0;width:100%;height:100%}
+.panel .cap{position:absolute;left:clamp(18px,4%,44px);top:clamp(16px,4%,40px);right:20px;font-family:var(--serif);font-size:clamp(20px,3vw,32px);line-height:1.15;color:#8c8f99;pointer-events:none;max-width:22ch}
+.panel .cap b{color:#f2f2f4;font-weight:500}
+.panel .note{position:absolute;right:16px;bottom:12px;font-size:13px;color:#7d808a}
+.lede{padding:36px 0 8px}
+.lede h1{font-size:clamp(30px,4.2vw,44px)}
+.lede h1 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.lede p{font-size:18px;margin:12px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;color:var(--mute);font-size:15px}
+.meta a{text-decoration:none;display:inline-flex;gap:6px;align-items:center}.meta a:hover{color:var(--ink)}
+.meta b{color:var(--ink);font-weight:600}
+section.s{padding:44px 0 4px}
+section.s h2{font-size:clamp(25px,3.2vw,32px);margin-bottom:10px}
+section.s p{margin:10px 0}
+.fig{margin:24px auto 0;max-width:920px}
+.fig.wide{max-width:1040px}.fig.narrow{max-width:440px}.fig.poster{max-width:780px}
+.fig figcaption,.fcap{color:var(--mute);font-size:14px;margin-top:10px;line-height:1.5}
+.fig img,.fig video{border-radius:12px;width:100%;background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
+.chart{background:var(--soft);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.chart h3{font-size:clamp(20px,2.4vw,24px);margin-bottom:4px}
+.chart .sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:22px 28px;margin:26px auto 0;max-width:920px}
+.stats div{border-top:1px solid var(--line);padding-top:12px}
+.stats b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,40px);line-height:1.05}
+.stats span{color:var(--mute);font-size:14.5px}
+.end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin:56px auto 0;padding:20px 0 70px;max-width:920px}
+.end a{text-decoration:none;color:var(--mute);padding:10px 0}.end a:hover{color:var(--ink)}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.links a{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:20px}
+.steps div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.steps b{display:block;font-size:15px}.steps span{font-size:14px;color:var(--mute)}
+</style>
+
+<style>
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;align-items:center}
+.row .lab{font-size:14px;line-height:1.3}
+.pair{display:grid;gap:3px}
+.pair i{display:block;height:12px;border-radius:3px;background:#9da1aa;position:relative;transition:width .6s}
+.pair i.b{background:var(--acc)}
+.pair i::after{content:attr(data-v);position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.row.hl .lab{font-weight:600}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#9da1aa}
+.key span.b::before{background:var(--acc)}.mk span.b::before{border-radius:50%}.mk .mx::before{background:var(--ink)}.mk .tg::before{background:#2f9e5b;width:3px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;height:230px;border-bottom:1px solid var(--line)}
+.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:end;height:100%}
+.col div{border-radius:4px 4px 0 0;position:relative;transition:height .6s}
+.col div span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:12.5px;color:var(--mute)}
+.xl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13.5px;color:var(--mute);text-align:center;margin-top:8px}
+.log{position:relative}
+.lrow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:center;min-height:44px}
+.lrow .lab{font-size:14px;line-height:1.25}
+.track{position:relative;height:24px}
+.track .rng{position:absolute;top:10px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.track .d{position:absolute;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc);transform:translateX(-50%)}
+.track .m{position:absolute;top:6px;width:11px;height:11px;background:var(--ink);transform:translateX(-50%)}
+.track .t{position:absolute;top:1px;width:3px;height:22px;background:#2f9e5b;border-radius:2px;transform:translateX(-50%)}
+.axis{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;margin-top:6px}
+.axis div{position:relative;height:20px;font-size:12.5px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.gridl{position:absolute;top:0;bottom:26px;width:1px;background:var(--line)}
+@media(max-width:600px){.row,.lrow,.axis{grid-template-columns:minmax(0,1fr)}.row .lab,.lrow .lab{font-size:13.5px}.axis>i{display:none}.lrow{gap:2px;margin-bottom:6px}}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:7px;opacity:0;transition:opacity .12s;max-width:260px}
+</style>
+
+<style>
+.jit{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,4%,44px);padding-top:clamp(70px,18%,140px);gap:clamp(8px,1.6vw,16px)}
+.jr{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:12px;align-items:center}
+.jr .l{font-size:clamp(11px,1.4vw,14px);color:#a4a7b0;line-height:1.25}
+.jr .l b{color:#e9eaee;font-weight:500}
+.jr .tr{position:relative;height:clamp(10px,1.6vw,16px)}
+.jr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#4d5260;width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.jr.rt .tr i{background:#ff7a45}
+.jr .tr em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-size:clamp(11px,1.3vw,13px);color:#c9cbd2;white-space:nowrap;transition:left 1.4s cubic-bezier(.2,.7,.2,1);left:0;padding-left:8px}
+.jax{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:12px}
+.jax div{position:relative;height:16px;font-size:12px;color:#6f727c}
+.jax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:600px){.panel.jt{height:520px}.panel.jt .cap{font-size:21px}header nav{gap:14px}header nav a{font-size:14px}}
+.card .jit{padding:14px;padding-top:14px;gap:7px}.card .jit .jax{display:none}.card .jr .l{font-size:11px}
+
+.strip{display:flex;gap:10px;align-items:flex-start}.strip figure{margin:0;flex:1 1 0}.strip img{width:100%;border-radius:10px}.strip figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}@media(max-width:600px){.strip{flex-wrap:wrap}.strip figure{flex:1 1 40%}}
+.cmp{position:relative;border-radius:12px;overflow:hidden;background:var(--soft)}
+.cmp img{display:block;width:100%;border-radius:0}
+.cmp img.top{position:absolute;inset:0;height:100%;object-fit:cover}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible{opacity:.01;outline:none}.cmp:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.cmp span{position:absolute;bottom:10px;font-size:13px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:6px;pointer-events:none}
+.cmp .bl{left:10px}.cmp .br{right:10px}
+.pub{border-top:1px solid var(--line);padding:34px 0 40px;max-width:920px}
+.pub h2{font-size:clamp(24px,3vw,30px);margin:6px 0 8px}.pub h2 a{text-decoration:none}.pub h2 a:hover{text-decoration:underline}
+.pub .venue{color:var(--acc);font-size:14.5px;font-weight:500;margin:0}.pub .by{color:var(--mute);margin:0 0 10px}.pub .by b{color:var(--ink);font-weight:600}
+.pub>p{max-width:680px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:40px}
+</style>
+
+<footer><div class="wrap"><span>Yunsang Nam · Robotics at Yonsei University, Seoul</span><span>gkgk0119gmail@gmail.com</span></div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const GH='https://github.com/gkgk0119gmail-arch/';
+const P=[
+ {id:'rudolph',title:'RUDOLPH',date:'2026-12',tag:'Ongoing',kind:'rud',
+  blurb:'A quadruped that searches an unknown building for people. Policies trained only in simulation walk the real Go2 and crouch under a hose, and a fine-tuned VLM turns a spoken tip into a probability map of where to look first.'},
+ {id:'tron',title:'Guardian-TRON',date:'2026-12',tag:'Encouragement Award, Tokyo',kind:'img',src:'img/tron_stage.jpg',
+  blurb:'A μT-Kernel 3.0 safety co-processor for an autonomous race car. Its own NPU sees a person and the brake command goes out 30 µs later, even when the Jetson is at 100% CPU or has frozen.'},
+ {id:'pac',title:'Zero-shot Pick & Place',date:'2026-10',tag:'Top Prize, PAC 2026',kind:'pac',
+  blurb:'A robot arm that packs objects it has never seen into a tray, with no training data and no demonstrations. A VLM, detection and segmentation, and 3D analysis decide what to pick and where it goes.'},
+ {id:'roboracer',title:'Roboracer at IFAC 2026',date:'2026-08',tag:'Round of 32, Busan',kind:'img',src:'img/rr_cars.jpg',
+  blurb:'Two self-built 1/10 race cars and a full ROS 2 race stack for the 29th Roboracer competition at BEXCO. Best lap 12.88 s, top speed 5.30 m/s, and a Wi-Fi lesson we measured down to the centimetre.'},
+ {id:'magp',title:'MAGP Autonomous Racing',date:'2026-11',tag:'Student Technical Award, Japan',kind:'race',
+  blurb:'An RC car turned into a 1/10-scale autonomous racer for the Minicar Autonomous Grand Prix at Gifu University: SLAM map, a speed-planned raceline, AMCL and Pure Pursuit, with an automatic emergency brake.'},
+ {id:'mobility',title:'SDV Safety Co-processor',date:'2026-09',tag:'Grand Prize, Future Mobility',kind:'img',src:'img/mob_award.jpg',pos:'50% 62%',
+  blurb:'A μT-Kernel 3.0 co-processor that owns the brakes of a software-defined vehicle. In a hardware-in-the-loop test it decided in 2.73 µs on average and vetoed all 50 adversarial attacks.'},
+ {id:'homescan',title:'Zero to AI: HomeScan',date:'2026-08',tag:'Excellence Award, Yonsei Engineering',kind:'img',src:'img/hs_card.jpg',
+  blurb:'One smartphone scan becomes a 3D room in the browser. Gaussian Splatting, text-prompted segmentation and inpainting take the current furniture out so you can place your own.'}
+];
+let view='gallery',sort='date',q='';
+
+/* ---------- animation registry ---------- */
+const live=new Set();
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._vis=e.isIntersecting}),{rootMargin:'100px'});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return [w,h,d]}
+function mount(c,draw,period){c._draw=draw;c._p=period;io.observe(c);c._vis=true;live.add(c);if(still)draw(c,0.72)}
+let t0=performance.now();
+function loop(now){for(const c of live){if(!c.isConnected){live.delete(c);io.unobserve(c);continue}if(!c._vis||still)continue;c._draw(c,(Math.max(0,now-t0)/1000%c._p)/c._p)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- RUDOLPH: search loop illustration ---------- */
+const walls=[[.04,.44,.96,.44],[.04,.56,.40,.56],[.60,.56,.96,.56],[.40,.56,.40,.97],[.60,.56,.60,.97],
+ [.14,.44,.14,.08],[.14,.08,.36,.08],[.36,.08,.36,.44],[.46,.44,.46,.08],[.46,.08,.86,.08],[.86,.08,.86,.44],[.66,.08,.66,.30],
+ [.70,.68,.92,.68],[.92,.68,.92,.97],[.08,.70,.30,.70],[.30,.70,.30,.97]];
+const pts=[];for(const[a,b,c,d]of walls){const L=Math.hypot(c-a,d-b),n=Math.ceil(L/.006);for(let i=0;i<=n;i++){const t=i/n;if((Math.abs(b-.44)<1e-3&&d===b&&((lerp(a,c,t)>.20&&lerp(a,c,t)<.26)||(lerp(a,c,t)>.74&&lerp(a,c,t)<.80))))continue;pts.push([lerp(a,c,t),lerp(b,d,t)+(Math.random()-.5)*.004])}}
+const path=[[.06,.5],[.30,.5],[.50,.5],[.50,.62],[.50,.80],[.50,.62],[.50,.5],[.77,.5],[.77,.40],[.77,.24]];
+const seglen=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1]));const tot=seglen.reduce((a,b)=>a+b);
+function at(f){let d=f*tot;for(let i=0;i<seglen.length;i++){if(d<=seglen[i]){const t=d/seglen[i];return[lerp(path[i][0],path[i+1][0],t),lerp(path[i][1],path[i+1][1],t)]}d-=seglen[i]}return path[path.length-1]}
+function drawRud(c,u){
+ const[w,h,d]=fit(c),x=c.getContext('2d');x.clearRect(0,0,w,h);
+ const s=Math.min(w/1.0,h/0.62)*.94,ox=(w-s)/2,oy=(h-s*.62)/2+h*.04;const X=v=>ox+v*s,Y=v=>oy+v*s*.62;
+ const tipAt=.34,found=.84,mv=ease(u/.8);const r=at(Math.min(mv,1));
+ const seen=[];for(let k=0;k<=40;k++){const f=Math.min(mv,1)*k/40;seen.push(at(f))}
+ // belief
+ if(u>tipAt){const a=ease((u-tipAt)/.12)*(u>found?1-ease((u-found)/.1)*.6:1);
+  const g=x.createRadialGradient(X(.76),Y(.24),0,X(.76),Y(.24),s*.2);g.addColorStop(0,`rgba(255,122,69,${.55*a})`);g.addColorStop(.5,`rgba(214,62,120,${.25*a})`);g.addColorStop(1,'rgba(214,62,120,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+ // points
+ for(const p of pts){let m=1e9;for(const q of seen){const dd=(p[0]-q[0])**2+(p[1]-q[1])**2;if(dd<m)m=dd}
+  if(m<.04){const k=p[0];x.fillStyle=`hsl(${lerp(185,55,k)},80%,${lerp(55,62,k)}%)`;x.globalAlpha=Math.min(1,(.04-m)/.01);x.fillRect(X(p[0])-d,Y(p[1])-d,2*d,2*d)}}
+ x.globalAlpha=1;
+ // trail
+ x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1.6*d;x.setLineDash([4*d,5*d]);x.beginPath();seen.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.stroke();x.setLineDash([]);
+ // person
+ if(u>found){const a=ease((u-found)/.06);x.strokeStyle=`rgba(120,230,170,${a})`;x.lineWidth=2*d;x.beginPath();x.arc(X(.77),Y(.18),(8+14*((u-found)/.16%1))*d,0,7);x.stroke();
+  x.fillStyle=`rgba(120,230,170,${a})`;x.beginPath();x.arc(X(.77),Y(.18),4.5*d,0,7);x.fill();x.font=`${13*d}px Inter,sans-serif`;x.fillText('Found',X(.77)+12*d,Y(.18)-8*d)}
+ // robot
+ x.fillStyle='#fff';x.beginPath();x.arc(X(r[0]),Y(r[1]),5*d,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(X(r[0]),Y(r[1]),s*.2,0,7);x.stroke();
+ // tip bubble
+ if(u>tipAt-.02&&u<found+.1){const a=Math.min(ease((u-tipAt+.02)/.05),1-ease((u-found)/.1));x.globalAlpha=a;const fs=Math.max(12,Math.min(15,w/d/55))*d;x.font=`${fs}px Inter,sans-serif`;const t='“One person, in a room on the left, about 10 m ahead.”';const tw=x.measureText(t).width;const bx=Math.max(8*d,Math.min(w-tw-26*d,X(.04))),by=h-fs*3.2;
+  x.fillStyle='rgba(255,255,255,.1)';x.beginPath();x.roundRect(bx,by,tw+22*d,fs*2,10*d);x.fill();x.fillStyle='#f1f1f3';x.fillText(t,bx+11*d,by+fs*1.35);x.globalAlpha=1}
+}
+
+/* ---------- PAC: tray packing illustration ---------- */
+const boxes=[[.10,.30,.16,.11,-.3],[.24,.24,.12,.13,.2],[.13,.55,.14,.12,.4],[.30,.46,.13,.11,-.15],[.08,.78,.12,.12,.1],[.26,.70,.15,.11,.35],[.38,.28,.12,.12,-.4],[.42,.62,.12,.13,.25],[.40,.84,.14,.11,-.2]];
+function drawPac(c,u){
+ const[w,h,d]=fit(c),x=c.getContext('2d');x.clearRect(0,0,w,h);
+ const s=Math.min(w,h*1.6),ox=(w-s)/2,oy=(h-s/1.6)/2+h*.05,X=v=>ox+v*s,Y=v=>oy+v*s/1.6;
+ const tx=.58,ty=.24,cw=.115,ch=.2;
+ // tray
+ x.fillStyle='#2a2116';x.beginPath();x.roundRect(X(tx-.015),Y(ty-.03),(cw*3+.03)*s,(ch*3+.06)*s/1.6,8*d);x.fill();
+ const per=.085,n=Math.min(9,Math.floor(u/per));
+ for(let i=0;i<9;i++){const cx=tx+(i%3)*cw,cy=ty+Math.floor(i/3)*ch;x.fillStyle=i<n?`hsl(${20+i*35},65%,58%)`:'#3a2e20';x.globalAlpha=i<n?.35:1;x.beginPath();x.roundRect(X(cx+.006),Y(cy+.012),(cw-.012)*s,(ch-.024)*s/1.6,5*d);x.fill();x.globalAlpha=1}
+ const k=Math.floor(u/per),f=(u%per)/per;
+ boxes.forEach((b,i)=>{let[bx,by,bw,bh,ro]=b;let a=1;
+  if(i<k&&i<9){bx=tx+(i%3)*cw+cw/2;by=ty+Math.floor(i/3)*ch+ch/2;ro=0}
+  else if(i===k&&k<9&&f>.35){const t=ease((f-.35)/.5);const ex=tx+(i%3)*cw+cw/2,ey=ty+Math.floor(i/3)*ch+ch/2;bx=lerp(bx,ex,t);by=lerp(by,ey,t)-Math.sin(t*Math.PI)*.14;ro=lerp(ro,0,t)}
+  x.save();x.translate(X(bx),Y(by));x.rotate(ro);const W=bw*s*.62,H=bh*s/1.6*1.0;x.fillStyle='#d9c7a8';x.fillRect(-W/2,-H/2,W,H);x.fillStyle='#b9a687';x.fillRect(-W/2,H/2-H*.18,W,H*.18);
+  if(i===k&&k<9&&f<.6){const t=ease(f/.15);x.globalAlpha=t;x.strokeStyle='#5b9bff';x.lineWidth=2*d;x.strokeRect(-W/2-4*d,-H/2-4*d,W+8*d,H+8*d);x.strokeStyle='#ff4d4d';x.beginPath();x.moveTo(-8*d,0);x.lineTo(8*d,0);x.moveTo(0,-8*d);x.lineTo(0,8*d);x.stroke();x.strokeStyle='#ffd34d';x.beginPath();x.moveTo(-W/2,0);x.lineTo(-W/2+6*d,0);x.stroke();x.globalAlpha=1}
+  x.restore()});
+ // gripper
+ let gx=.5,gy=.1;if(k<9){const b=boxes[k];const ex=tx+(k%3)*cw+cw/2,ey=ty+Math.floor(k/3)*ch+ch/2;if(f<.35){const t=ease(f/.35);gx=lerp(.5,b[0],t);gy=lerp(.1,b[1],t)}else{const t=ease((f-.35)/.5);gx=lerp(b[0],ex,t);gy=lerp(b[1],ey,t)-Math.sin(t*Math.PI)*.14}}
+ x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=2*d;x.beginPath();x.moveTo(X(.5),Y(-.05));x.lineTo(X(gx),Y(gy));x.stroke();
+ x.fillStyle='#f3f3f5';x.beginPath();x.arc(X(gx),Y(gy),6*d,0,7);x.fill();x.strokeStyle='#f3f3f5';x.lineWidth=3*d;x.beginPath();x.moveTo(X(gx)-9*d,Y(gy)+4*d);x.lineTo(X(gx)-9*d,Y(gy)+14*d);x.moveTo(X(gx)+9*d,Y(gy)+4*d);x.lineTo(X(gx)+9*d,Y(gy)+14*d);x.stroke();
+ x.fillStyle='#8c8f99';x.font=`${Math.max(11,Math.min(13,w/d/60))*d}px Inter,sans-serif`;x.fillText('bin',X(.06),Y(.98));x.fillText('tray',X(tx),Y(.98));
+}
+
+/* ---------- TRON: jitter rows (measured) ---------- */
+const J=[['Linux on Jetson, idle','relative sleep',308e3],['Linux on Jetson, idle','absolute sleep',306e3],['Linux on Jetson, 100% CPU','relative sleep',3.34e6],['Linux on Jetson, 100% CPU','absolute sleep',235e3],['μT-Kernel 3.0 on STM32','NPU at full load',11.9e3]];
+const LMIN=1e3,LMAX=3e7,lp=v=>Math.log10(v/LMIN)/Math.log10(LMAX/LMIN)*100;
+const fmt=ns=>ns>=1e9?(+(ns/1e9).toPrecision(3))+' s':ns>=1e6?(+(ns/1e6).toPrecision(3))+' ms':ns>=1e3?(+(ns/1e3).toPrecision(3))+' µs':(+ns.toPrecision(3))+' ns';
+function jit(el){el.innerHTML=J.map(r=>`<div class="jr${r[0].startsWith('μ')?' rt':''}"><div class="l"><b>${r[0]}</b>, ${r[1]}</div><div class="tr"><i data-w="${lp(r[2])}"></i><em data-w="${lp(r[2])}">${fmt(r[2])}</em></div></div>`).join('')+`<div class="jax"><i></i><div>${[1e3,1e4,1e5,1e6,1e7].map(v=>`<span style="left:${lp(v)}%">${fmt(v)}</span>`).join('')}</div></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('[data-w]').forEach(e=>{e.tagName==='I'?e.style.width=e.dataset.w+'%':e.style.left=e.dataset.w+'%'})))}
+
+function vis(kind,el){if(kind==='jit'||kind==='mob'){const dv=document.createElement('div');dv.className='jit';el.appendChild(dv);kind==='jit'?jit(dv):mobBars(dv);return}
+ if(kind==='img'){el.innerHTML=`<img src="${el.dataset.s}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${el.dataset.p}">`;return}
+ const c=document.createElement('canvas');el.appendChild(c);mount(c,kind==='rud'?drawRud:kind==='race'?drawRace:drawPac,kind==='rud'?13:kind==='race'?7:9)}
+
+/* ---------- projects index ---------- */
+function index(){
+ app.innerHTML=`<div class="wrap"><div class="top"><h1>Projects</h1><p>Robots I’ve built, and what they measured.</p></div>
+ <div class="bar"><div class="seg" role="group" aria-label="View"><button id="vg" aria-pressed="${view==='gallery'}">Gallery</button><button id="vl" aria-pressed="${view==='list'}">List</button></div>
+ <div class="seg" role="group" aria-label="Sort by"><button id="sd" aria-pressed="${sort==='date'}">Date</button><button id="sa" aria-pressed="${sort==='az'}">A–Z</button></div>
+ <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search projects" value="${q.replace(/"/g,'&quot;')}" aria-label="Search projects"></label></div>
+ <div class="grid${view==='list'?' list':''}" id="grid"></div></div>`;
+ const set=()=>{const L=P.filter(p=>(p.title+p.blurb+p.tag).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==='az'?a.title.localeCompare(b.title):b.date.localeCompare(a.date));
+  const g=$('#grid');g.innerHTML=L.length?L.map(p=>`<article class="card"><a class="pic" href="#${p.id}" aria-label="${p.title}" data-k="${p.kind}" data-s="${p.src||''}" data-p="${p.pos||'50% 50%'}"></a><div><h3><a href="#${p.id}">${p.title}</a><span class="tag">${p.tag}</span></h3><p>${p.blurb}</p></div></article>`).join(''):'<p class="empty">No projects match.</p>';
+  g.querySelectorAll('.pic').forEach(e=>vis(e.dataset.k,e))};
+ set();
+ const b=(id,f)=>$('#'+id).onclick=()=>{f();index()};
+ b('vg',()=>view='gallery');b('vl',()=>view='list');b('sd',()=>sort='date');b('sa',()=>sort='az');
+ $('#q').oninput=e=>{q=e.target.value;set()};
+}
+
+/* ---------- shared bits ---------- */
+const ghIcon='<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg>';
+const vid=(src,cap)=>`<figure class="fig"><video src="${src}" autoplay muted loop playsinline preload="metadata"></video>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const img=(src,alt,cap,cls='')=>`<figure class="fig ${cls}"><img src="${src}" alt="${alt}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+function end(id){const i=P.findIndex(p=>p.id===id),n=P[(i+1)%P.length];return `<nav class="end"><a href="#projects">← All projects</a><a href="#${n.id}">Next: ${n.title}</a></nav>`}
+const tip=$('#tip');
+function hover(root){root.querySelectorAll('[data-tip]').forEach(e=>{e.onpointermove=ev=>{tip.textContent=e.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(ev.clientX+12,innerWidth-270)+'px';tip.style.top=ev.clientY+14+'px'};e.onpointerleave=()=>tip.style.opacity=0})}
+
+/* ---------- RUDOLPH page ---------- */
+const FIELD=[['Utterance type',97,97],['Reference point',85,95],['Direction',89,97],['Distance',99,100],['Route words',79,98],['Headcount',95,100],['Appearance',95,97],['Moving or not',98,97],['Confidence',91,99],['All fields right',46,85,1]];
+const DIFF=[['Easy (≤ 2 facts), n = 37',51,81],['Medium (3–4), n = 53',45,85],['Hard (≥ 5), n = 42',33,93,1],['Not a clue, n = 18',67,72]];
+function pairs(el,data){el.innerHTML=data.map(r=>`<div class="row${r[3]?' hl':''}"><div class="lab">${r[0]}</div><div class="pair"><i style="width:${r[1]*.86}%" data-v="${r[1]}%" data-tip="Long rule prompt: ${r[1]}%"></i><i class="b" style="width:${r[2]*.86}%" data-v="${r[2]}%" data-tip="LoRA fine-tuned: ${r[2]}%"></i></div></div>`).join('');hover(el)}
+const SRCH={old:[396,298,316],tour:[276,228,240]};
+function bars(el,k){const v=SRCH[k],C=['#9da1aa','var(--acc)','var(--blue)'],N=['No tip','3 tips','3 tips, 1 wrong'];
+ el.innerHTML=`<div class="cols">${v.map((x,i)=>`<div style="display:flex;align-items:end;justify-content:center;height:100%"><div style="width:min(90px,70%);height:${x/420*100}%;background:${C[i]};border-radius:5px 5px 0 0;position:relative;transition:height .6s" data-tip="${N[i]}: ${x} s"><span style="position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:13.5px;font-weight:600">${x} s</span></div></div>`).join('')}</div><div class="xl">${N.map(n=>`<span>${n}</span>`).join('')}</div>`;hover(el)}
+function rud(){
+ app.innerHTML=`<div class="hero"><div class="panel tall" id="h"><div class="cap">A spoken tip becomes <b>a probability on the map</b></div><div class="note">Illustration of the search loop</div></div></div>
+ <div class="wrap"><div class="prose lede"><h1><a href="${GH}RUDOLPH_Go2-Edu">RUDOLPH</a></h1>
+ <p>RUDOLPH is a search-and-rescue quadruped for buildings it has never seen. It maps as it walks, crouches under low gaps, and uses what a witness says (“one person, in a room on the left”) to decide where to look first. I lead the four-person team, and we run everything on the robot’s own Jetson Orin NX.</p>
+ <div class="meta"><span><b>Team lead</b> · PRAXIS research team, Yonsei</span><span>Outstanding team, mid-term review (2 of 8)</span><a href="${GH}RUDOLPH_Go2-Edu">${ghIcon}RUDOLPH_Go2-Edu</a></div></div>
+ ${img('img/rud_platform.jpg','Unitree Go2 EDU Plus with a Hesai XT16 LiDAR and RealSense D435i, beside its live point cloud in RViz','Go2 EDU Plus with a Hesai XT16 3D LiDAR and a RealSense D435i. Right: the robot model and its live LiDAR point cloud. We raised ₩28M for the robot: ₩10M from an industry project I brought in, ₩18M from the lab.')}
+ <div class="prose"><section class="s"><h2>Trained only in simulation, it walks the real robot</h2>
+ <p>Two policies drive the legs. A locomotion policy runs at 50 Hz and moves all 12 joints from the robot’s sense of its own body. A navigation policy runs at 10 Hz and reads a 64 × 112 depth image to choose speed and body height. A teacher that sees the true map learns first, then a student that sees only depth copies it.</p>
+ <p>Both were trained in Isaac Lab with 2,000 Go2s at once, and neither saw a single frame of real-robot data. On the real Go2 they walked to within 0.28 m of the goal, and when a duct hose blocked the corridor the robot lowered itself from 0.27 m to 0.17 m and went under.</p></section></div>
+ <div class="fig wide two"><figure style="margin:0"><video src="vid/isaac2000.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>2,000 Go2s learning to walk on rough terrain in Isaac Lab.</figcaption></figure><figure style="margin:0"><video src="vid/creep_nav.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>The student crossing an unseen room from depth alone. Bottom right is what the policy sees.</figcaption></figure></div>
+ ${img('img/rud_creep.jpg','Go2 crouching under a duct hose in a corridor, shown as a time-lapse, with the depth frames A, B, C the policy saw','On the real robot: crouching under a duct hose (time-lapse). A, B and C are the depth frames the policy saw at those moments.','wide')}
+ <div class="stats"><div><b>82–83%</b><span>reach the goal in 480 rooms never used in training</span></div><div><b>0.17 m</b><span>body height it chose to pass under the hose, down from 0.27 m</span></div><div><b>≈ 43 m</b><span>of corridor mapped in 3D, with no prior map (FAST-LIO2)</span></div></div>
+ <div class="prose"><section class="s"><h2>It reads a witness’s words, on the robot</h2>
+ <p>Tips come in as everyday speech, so we fine-tuned Qwen3-VL-8B with LoRA to turn a sentence into fields: direction, distance, reference point, headcount and more. A long rule prompt alone got every field right on 46% of test sentences. After fine-tuning on 8,000 template sentences (rank 16, two epochs, 14 minutes on one RTX 5090) it gets 85%, and it runs on the Jetson at 2.35 s per sentence.</p></section></div>
+ <div class="fig"><div class="chart"><h3 id="pt">Fine-tuning took sentences with every field right from 46% to 85%</h3><p class="sub">150 test sentences in spoken style, written by an LLM, none seen in training</p>
+ <div class="key"><span>Long rule prompt</span><span class="b">LoRA fine-tuned</span></div><div class="rows" id="pc"></div>
+ <div class="ctl"><span>Hover a bar for its value.</span><div class="seg" role="group" aria-label="Group by"><button id="bf" aria-pressed="true">By field</button><button id="bd" aria-pressed="false">By difficulty</button></div></div></div></div>
+ <div class="prose"><section class="s"><h2>Then it plans where to look first</h2>
+ <p>Each tip becomes probability on a grid over the map. Over time it spreads through doors to neighbouring cells but never through walls, and it drops wherever the robot has already looked. Candidate goals are the edges of space the robot has not seen yet, scored by (unseen area behind them + tip probability) ÷ travel time. With no tip, the same score falls back to plain coverage.</p></section></div>
+ <div class="fig wide two"><figure style="margin:0"><img src="img/rud_map3d.jpg" alt="3D LiDAR map of a T-shaped corridor with the robot's path" loading="lazy"><figcaption>The 3D map and path from one walk.</figcaption></figure><figure style="margin:0"><img src="img/rud_search.jpg" alt="Search plan computed on the 3D map, with frontier candidates and a glowing tip probability" loading="lazy"><figcaption>The search plan computed on that map, replayed from the log.</figcaption></figure></div>
+ ${img('img/rud_belief.jpg','Three 3D surfaces of tip probability: right after the tip, ten minutes later, and after the robot has looked','Right after a tip, ten minutes later, and after the robot has looked: probability moves through doors, not walls.','wide')}
+ <div class="fig"><div class="chart"><h3>Tips found all three people 48 s sooner, and 36 s sooner with a wrong tip mixed in</h3><p class="sub">Mean time to find the 3 people the tips point at, in 30 simulated 2D buildings. Shorter is better.</p>
+ <div id="sc"></div>
+ <div class="ctl"><span id="sn">Current planner: visits candidate groups in the order that finds people soonest.</span><div class="seg" role="group" aria-label="Planner"><button id="st" aria-pressed="true">Tour route</button><button id="so" aria-pressed="false">Earlier scoring</button></div></div></div></div>
+ ${vid('vid/clue_vs_none.mp4','Simulated search with and without tips. Across 100 buildings, tips cut the mean search time from 211 s to 193 s.')}
+ <div class="prose"><section class="s"><h2>What is next</h2><p>The integrated test, where the real robot hears a tip and searches a building on its own, is in progress. The real-robot runs so far were in the second-floor corridor of Yonsei’s Engineering Hall 1.</p>
+ <div class="links"><a href="${GH}RUDOLPH_Go2-Edu">Code and results on GitHub ↗</a></div></section></div>
+ ${end('rudolph')}</div>`;
+ vis('rud',$('#h'));pairs($('#pc'),FIELD);bars($('#sc'),'tour');
+ const tg=(a,b,f)=>{$('#'+a).onclick=()=>{$('#'+a).setAttribute('aria-pressed','true');$('#'+b).setAttribute('aria-pressed','false');f()}};
+ tg('bf','bd',()=>{pairs($('#pc'),FIELD);$('#pt').textContent='Fine-tuning took sentences with every field right from 46% to 85%'});
+ tg('bd','bf',()=>{pairs($('#pc'),DIFF);$('#pt').textContent='The hardest sentences gained the most: 33% to 93%'});
+ tg('st','so',()=>{bars($('#sc'),'tour');$('#sn').textContent='Current planner: visits candidate groups in the order that finds people soonest.'});
+ tg('so','st',()=>{bars($('#sc'),'old');$('#sn').textContent='Earlier planner: rescored the frontier every 5 m.'});
+}
+
+/* ---------- PAC page ---------- */
+function pac(){
+ app.innerHTML=`<div class="hero"><div class="panel tall" id="h"><div class="cap">Find it, measure it, <b>put it in its cell</b></div><div class="note">Illustration of the packing task</div></div></div>
+ <div class="wrap"><div class="prose lede"><h1>Zero-shot Pick &amp; Place</h1>
+ <p>Picking robots usually need new data, and new training, every time they meet a new object or a new place. For the robotics missions at PAC 2026 (Physical AI Challenge) we built one that needs neither: it picks objects it has never seen and packs them into a tray, with no pre-training and no human demonstrations.</p>
+ <div class="meta"><span><b>Team lead</b> · PICKR Lab, YAX (4 people)</span><span>Top Prize, Gyeongsangbuk-do Governor’s Award · ₩5M</span></div></div>
+ <div class="stats"><div><b>0</b><span>demonstrations collected</span></div><div><b>0</b><span>GPU hours of training</span></div><div><b>Top Prize</b><span>at the finals, Kyungpook National University, Oct 9–10, 2026</span></div></div>
+ <figure class="fig" style="max-width:520px"><video src="vid/pac_run.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:746/934"></video><figcaption>Our run at the finals, October 10. Top: the dashboard with the workspace camera, the wrist camera and each detected block’s cell. Bottom: the bench.</figcaption></figure>
+ <div class="prose"><section class="s"><h2>Three kinds of perception, no training</h2>
+ <p>A vision-language model reads the task and the scene. Object detection and segmentation find each item and its outline. 3D analysis of the depth image gives its position, size and orientation. From these the robot chooses which cell each item goes into, then picks and places it, and it checks the position again during the move so it can correct small errors before letting go.</p></section></div>
+ <div class="fig"><div class="steps"><div><b>Read the task</b><span>VLM</span></div><div><b>Find each item</b><span>Detection + segmentation</span></div><div><b>Measure it</b><span>Depth → position, size, angle</span></div><div><b>Choose a cell</b><span>Tray layout</span></div><div><b>Pick, re-check, place</b><span>Closed-loop correction</span></div></div></div>
+ <div class="fig wide two"><figure style="margin:0"><img src="img/pac_detect.jpg" alt="Top view of nine boxes with blue detection boxes and red centre crosses beside an empty 3 by 3 tray" loading="lazy"><figcaption>Each box gets a detection box, a centre and an angle.</figcaption></figure><figure style="margin:0"><img src="img/pac_cells.jpg" alt="Tray cells found and numbered 1 to 16 in colour" loading="lazy"><figcaption>The tray’s cells, found and numbered from the camera image.</figcaption></figure></div>
+ <div class="prose"><section class="s"><h2>A wrist camera on a mount we printed</h2>
+ <p>The organizers provided a PiPER arm and gripper. We designed and 3D-printed a mount that puts a RealSense D405 on the wrist, so the camera sees each object up close from directly above the gripper, and we drove the arm from Python.</p></section></div>
+ ${img('img/pac_mount.jpg','CAD of the 3D-printed wrist mount holding a RealSense camera on the PiPER gripper','The wrist mount (orange) on the PiPER gripper.','narrow')}
+ ${img('img/pac_judge.jpg','Yunsang explaining the robot to a judge at the competition table, with the PiPER arm and boxes in front','Walking a judge through the system during the finals.','wide')}
+ <div class="prose"><section class="s"><h2>The result</h2><p>PICKR Lab won the Top Prize (Gyeongsangbuk-do Governor’s Award) and ₩5M. The awards ceremony was on October 23 at EXCO in Daegu. PAC 2026 was organized by Daegu Metropolitan City, Yeongnam Ilbo, Kyungpook National University and WeGo Robotics.</p></section></div>
+ ${img('img/pac_team.jpg','The four PICKR Lab members under the PAC 2026 banner','PICKR Lab at the finals.','wide')}
+ <div class="fig wide two"><figure style="margin:0"><img src="img/pac_bench.jpg" alt="Overhead view of the team bench: PiPER arm, wrapped boxes, a woven four-cell tray and an ArUco marker sheet" loading="lazy"><figcaption>Our bench during the build: the arm, the boxes, the tray and a marker sheet for calibration.</figcaption></figure><figure style="margin:0"><img src="img/pac_venue.jpg" alt="The competition hall at Kyungpook National University full of teams at their benches" loading="lazy"><figcaption>The finals hall, Kyungpook National University Creative Park.</figcaption></figure></div>
+ ${end('pac')}</div>`;
+ vis('pac',$('#h'));
+}
+
+/* ---------- TRON page ---------- */
+const MET=[['Context switch',460,460,872,5700],['UART interrupt → task',520,1104,9501,50e3],['Command verdict + actuation',4416,8832,13.4e3,1e6],['Hazard → brake issued',30e3,33.3e3,34e3,100e3],['100 Hz monitor jitter',101,1968,11.9e3,100e3],['Monitor step (IMU + Kalman)',323.5e3,323.5e3,422.1e3,1e6],['NPU inference (YOLOX-nano)',28.5e6,28.5e6,28.7e6,50e6],['Camera frame → decision',29.6e6,30.6e6,31.4e6,100e6],['Jetson frozen → safe state',210e6,210e6,210e6,250e6]];
+const N=['n = 2,000','n = 695,600','n = 43,119','n = 66','n = 80,932','n = 80,933','n = 12,160','n = 12,160','n = 7'];
+const A=50,B=1e9,ml=v=>Math.log10(v/A)/Math.log10(B/A)*100;
+const SLOW=[[181,327],[205,478],[220,201],[225,224],[230,246],[239,281],[247,309],[255,332],[261,349],[277,394],[282,406],[296,438],[298,443],[336,521],[555,843],[630,927]];
+const STOPS={29:17,30:36,31:2,32:2,33:3,34:1};
+function tron(){
+ app.innerHTML=`<div class="hero"><img src="img/tron_stage.jpg" alt="Receiving the Encouragement Award on stage at the TRON Symposium in Tokyo, with the Project HIBIKI slide behind" style="width:100%;border-radius:20px;display:block"></div>
+ <div class="wrap"><div class="prose lede"><h1><a href="${GH}guardian-tron">Guardian-TRON</a></h1>
+ <p>Project HIBIKI is a safety co-processor for a 1/10-scale autonomous race car. A Jetson Orin Nano plans the path from LiDAR, but it never touches the motors. Every drive command passes through an STM32N6570-DK running μT-Kernel 3.0, which has its own camera, NPU and IMU and alone decides whether the car may move. When its NPU sees a person, the brake command goes out 30 µs later, even if the Jetson is at 100% CPU or has frozen.</p>
+ <div class="meta"><span><b>Team lead, system architecture</b> · 3 people</span><span>Encouragement Award, RTOS Application (student), TRON Programming Contest 2026, Tokyo</span><a href="${GH}guardian-tron">${ghIcon}guardian-tron</a></div></div>
+ ${img('img/tron_car.jpg','F1TENTH car with a Jetson Orin Nano, VESC and the STM32N6570-DK showing its live camera image','The car: Jetson Orin Nano, VESC, and the STM32N6570-DK showing its camera image with the μT-Kernel + NPU overlay.')}
+ <div class="stats"><div><b>30 µs</b><span>from the NPU seeing a person to the brake command (mean, 61 stops)</span></div><div><b>99.6%</b><span>lower worst-case loop jitter than Linux under load</span></div><div><b>210 ms</b><span>from a frozen Jetson to a car in the safe state (watchdog 200 ms)</span></div></div>
+ <div class="prose"><section class="s"><h2>The AI computer is never in the safety loop</h2>
+ <p>Five μT-Kernel tasks share the board. The gate task (priority 8) checks every Jetson command for CRC, replay and a steering and speed envelope, then drives the VESC; 200 ms without a valid command means brake. A 100 Hz monitor (priority 10) runs an IMU Kalman filter for impacts over 2.5 g and tilts over 30°. The vision task (priority 20) runs YOLOX-nano on the Neural-ART NPU at 15 fps, slows the car as a person gets closer and stops it within 2 m. An MPU keeps the AI task from writing gatekeeper memory.</p>
+ <p>The vision task raises the hazard, the gate task preempts it, and the brake goes out. The Jetson is not in that path.</p></section></div>
+ <div class="fig wide"><div class="panel" id="jh" style="height:clamp(420px,46vw,520px)"><div class="cap">Worst-case period error of a 10 ms loop: <b>11.9 µs on μT-Kernel, 3.34 ms on loaded Linux</b></div></div><figcaption>Measured on the same car. Linux on the Jetson Orin Nano, idle and with all 6 cores at 100%, against μT-Kernel 3.0 with the NPU at full load.</figcaption></div>
+ ${img('img/tron_arch.jpg','System architecture: LiDAR to Jetson planner, camera to the NPU on the STM32, and every Jetson command through the STM32 gatekeeper to the VESC','Every Jetson command passes the STM32 gatekeeper before it reaches the VESC.','wide')}
+ <div class="fig"><div class="chart"><h3>Measured on the board, every timing met its target</h3><p class="sub">STM32 DWT cycle counter, 1.25 ns resolution. Log scale.</p>
+ <div class="key mk"><span class="b">median</span><span class="mx">max</span><span class="tg">design target</span></div>
+ <div class="log" id="mc"></div><div class="ctl"><span>Hover a row for its numbers.</span></div></div></div>
+ <div class="fig two"><div class="chart"><h3>Every person stop took 29–34 µs</h3><p class="sub">Detection → brake command, 61 stops with a real person, all runs</p><div id="hc"></div></div>
+ <div class="chart"><h3>Closer means slower</h3><p class="sub">Speed cap the gate set for each person distance it logged</p><svg id="gc" width="100%" height="230" role="img" aria-label="Speed cap against distance to the person"></svg></div></div>
+ <div class="prose"><section class="s"><h2>We tried to break it, on purpose</h2>
+ <p>We ran the same person stops with the Jetson’s six cores at 100% and got the same ~30 µs. We froze the Jetson and the watchdog put the car in its safe state 210 ms later. We pressed a button that makes the AI task write into gatekeeper memory, and the MPU refused and stopped the car. We lifted and tilted it past 30° and it braked in 1 µs.</p>
+ <p>Before any hardware, the same veto logic drove a car in CARLA while an attacker injected steering. A −540° full-lock injection was clamped to −5.4° and the car stayed in its lane; without the gatekeeper it left the lane 7 times. A slow, legal drift still got through, which is why the STM32 has its own camera, NPU and IMU instead of trusting the link.</p></section></div>
+ ${img('img/tron_carla.jpg','Four CARLA panels: normal driving, a full-lock steering injection vetoed, the same attack with the gatekeeper disabled, and a slow drift','CARLA, same scenario and instant: normal, attack vetoed, attack with the gatekeeper off, and a slow drift that stays inside the envelope.','wide')}
+ ${img('img/tron_bom.jpg','The car with the top deck removed and its parts numbered','Inside the car, parts numbered. The bill of materials and wiring are in the repository.')}
+ <div class="prose"><section class="s"><h2>Shown in Tokyo</h2><p>Project HIBIKI won the Encouragement Award in the RTOS Application student division of the TRON Programming Contest 2026, presented on December 10 at the TRON Symposium in Tokyo by Ken Sakamura, Chair of TRON Forum. The car was on display at the symposium.</p></section></div>
+ <div class="fig wide two"><figure style="margin:0"><img src="img/tron_expo.jpg" alt="The Guardian-TRON car on display at the TRON Symposium with its exhibit card" loading="lazy"><figcaption>The car on display at the symposium.</figcaption></figure><figure style="margin:0"><img src="img/tron_cert.jpg" alt="Encouragement Award certificate and folder for Guardian-TRON, Project HIBIKI" loading="lazy"><figcaption>The certificate, signed by Ken Sakamura.</figcaption></figure></div>
+  <div class="prose"><section class="s"><h2>One target we missed</h2><p>The safety tasks were meant to use under 3% of the CPU. They use 3.4%: the gate task takes 0.2%, and the IMU monitor takes 3.2% because the IMU is polled over I²C.</p>
+ <div class="links"><a href="${GH}guardian-tron">Code, raw logs and test report on GitHub ↗</a></div></section></div>
+ ${end('tron')}</div>`;
+ const dv=document.createElement('div');dv.className='jit';$('#jh').appendChild(dv);jit(dv);
+ // metrics
+ const ticks=[100,1e3,1e4,1e5,1e6,1e7,1e8,1e9];
+ $('#mc').innerHTML=`<div style="position:relative">${MET.map((m,i)=>`<div class="lrow" data-tip="${m[0]}: median ${fmt(m[1])}, p99 ${fmt(m[2])}, max ${fmt(m[3])}, target ${fmt(m[4])} (${N[i]})"><div class="lab">${m[0]}</div><div class="track"><div class="rng" style="left:${ml(m[1])}%;width:${Math.max(ml(m[3])-ml(m[1]),.5)}%"></div><div class="d" style="left:${ml(m[1])}%"></div><div class="m" style="left:${ml(m[3])}%"></div><div class="t" style="left:${ml(m[4])}%"></div></div></div>`).join('')}</div>
+ <div class="axis"><i></i><div>${ticks.map(v=>`<span style="left:${ml(v)}%">${fmt(v)}</span>`).join('')}</div></div>`;hover($('#mc'));
+ // histogram
+ const mx=36;$('#hc').innerHTML=`<div class="rows">${Object.entries(STOPS).map(([k,v])=>`<div class="row" style="grid-template-columns:52px minmax(0,1fr)" data-tip="${v} stops at ${k} µs"><div class="lab">${k} µs</div><div class="pair"><i class="b" style="width:${v/mx*88}%;height:16px" data-v="${v}"></i></div></div>`).join('')}</div>`;hover($('#hc'));
+ // scatter
+ const svg=$('#gc');const draw=()=>{const W=svg.clientWidth,H=230,l=44,b=34,t=10,r=12;const x=v=>l+(v-150)/(650-150)*(W-l-r),y=v=>H-b-(v/1000)*(H-b-t);
+  const ink=getComputedStyle(document.body).color;
+  svg.innerHTML=[0,250,500,750,1000].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${v}</text>`).join('')+
+  [200,300,400,500,600].map(v=>`<text x="${x(v)}" y="${H-b+18}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">${v/100} m</text>`).join('')+
+  `<line x1="${x(200)}" x2="${x(200)}" y1="${t}" y2="${H-b}" stroke="var(--acc)" stroke-dasharray="4 4"/><text x="${x(200)+6}" y="${t+12}" font-size="12" fill="var(--acc)">stop within 2 m</text>`+
+  SLOW.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="var(--blue)"><title>${p[0]} cm → ${p[1]} mm/s</title></circle>`).join('')+
+  `<text x="${l}" y="${H-2}" font-size="12" fill="currentColor" opacity=".6">Distance to person → speed cap (mm/s)</text>`;svg.style.color=ink};
+ const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+
+/* ---------- MAGP: raceline illustration ---------- */
+const TR=[];for(let i=0;i<360;i++){const t=i/360*Math.PI*2;const r=1+.18*Math.cos(2*t)-.22*Math.max(0,Math.sin(3*t-1))**3;TR.push([.5+.36*r*Math.cos(t)*1.25,.52+.34*r*Math.sin(t)*(1+.25*Math.sin(t))])}
+const CUR=TR.map((p,i)=>{const a=TR[(i+359)%360],b=TR[(i+1)%360];const ux=p[0]-a[0],uy=p[1]-a[1],vx=b[0]-p[0],vy=b[1]-p[1];return Math.abs(Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy))});
+const SP=CUR.map((_,i)=>{let m=0;for(let k=-14;k<=14;k++)m=Math.max(m,CUR[(i+k+360)%360]);return m});const SMX=Math.max(...SP),SMN=Math.min(...SP);
+const VEL=SP.map(c=>4.0-(c-SMN)/(SMX-SMN)*1.9);
+const CUMT=[0];for(let i=1;i<=360;i++){const a=TR[i-1],b=TR[i%360];CUMT.push(CUMT[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1])/VEL[i-1])}
+const vcol=v=>`hsl(${(v-2.1)/1.9*120},80%,55%)`;
+function drawRace(c,u){
+ const[w,h,d]=fit(c),x=c.getContext('2d');x.clearRect(0,0,w,h);const s=Math.min(w,h*1.5),ox=(w-s)/2,oy=(h-s/1.5)/2;const X=v=>ox+v*s,Y=v=>oy+v*s/1.5;
+ x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=s*.075;x.beginPath();TR.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.closePath();x.stroke();
+ x.lineWidth=3*d;for(let i=0;i<360;i++){const a=TR[i],b=TR[(i+1)%360];x.strokeStyle=vcol(VEL[i]);x.globalAlpha=.85;x.beginPath();x.moveTo(X(a[0]),Y(a[1]));x.lineTo(X(b[0]),Y(b[1]));x.stroke()}x.globalAlpha=1;
+ const T=u*CUMT[360];let k=0;while(k<359&&CUMT[k+1]<T)k++;const f=(T-CUMT[k])/(CUMT[k+1]-CUMT[k]);const a=TR[k],b=TR[(k+1)%360],px=lerp(a[0],b[0],f),py=lerp(a[1],b[1],f);
+ for(let j=1;j<26;j++){const q=TR[(k-j*2+720)%360];x.fillStyle=`rgba(255,255,255,${.3*(1-j/26)})`;x.beginPath();x.arc(X(q[0]),Y(q[1]),2.2*d,0,7);x.fill()}
+ const ang=Math.atan2((b[1]-a[1])/1.5,b[0]-a[0]);x.save();x.translate(X(px),Y(py));x.rotate(ang);x.fillStyle='#fff';x.beginPath();x.roundRect(-11*d,-5.5*d,22*d,11*d,3*d);x.fill();x.fillStyle='#0c0d10';x.fillRect(3*d,-3.5*d,5*d,7*d);x.restore();
+ x.font=`${Math.max(11,Math.min(13,w/d/60))*d}px Inter,sans-serif`;x.fillStyle='#e9eaee';x.fillText(`${VEL[k].toFixed(1)} m/s`,X(px)+14*d,Y(py)-12*d);
+}
+
+/* ---------- generic log bars (measured) ---------- */
+function bars2(el,rows,lmin,lmax,ticks){const L=v=>Math.log10(v/lmin)/Math.log10(lmax/lmin)*100;
+ el.innerHTML=rows.map(r=>`<div class="jr${r[3]?' rt':''}"><div class="l"><b>${r[0]}</b>, ${r[1]}</div><div class="tr"><i data-w="${L(r[2])}"></i><em data-w="${L(r[2])}">${fmt(r[2])}</em></div></div>`).join('')+`<div class="jax"><i></i><div>${ticks.map(v=>`<span style="left:${L(v)}%">${fmt(v)}</span>`).join('')}</div></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('[data-w]').forEach(e=>{e.tagName==='I'?e.style.width=e.dataset.w+'%':e.style.left=e.dataset.w+'%'})))}
+const MOB=[['Worst-case latency','Linux on Jetson, under load',13.1e6],['Worst-case latency','μT-Kernel 3.0 on STM32',4.42e3,1],['Jitter (σ)','Linux on Jetson, under load',759.8e3],['Jitter (σ)','μT-Kernel 3.0 on STM32',138,1]];
+function mobBars(el){bars2(el,MOB,50,5e7,[100,1e3,1e4,1e5,1e6,1e7])}
+
+/* ---------- before/after ---------- */
+const cmp=(a,b,alt,cap)=>`<figure class="fig"><div class="cmp"><img src="${b}" alt="${alt}, after"><img class="top" src="${a}" alt="${alt}, before"><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"><span class="bl">Before</span><span class="br">After</span></div>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+function cmpInit(root){root.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('input'),t=c.querySelector('.top');const set=()=>{t.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;c.style.setProperty('--x',r.value+'%')};r.oninput=set;set()})}
+
+/* ---------- MAGP page ---------- */
+function magp(){
+ app.innerHTML=`<div class="hero"><div class="panel tall" id="h"><div class="cap">Fast on the straights, <b>slow into the corners</b></div><div class="note">Illustration of a speed-profiled raceline</div></div></div>
+ <div class="wrap"><div class="prose lede"><h1>MAGP Autonomous Racing</h1>
+ <p>MAGP (Minicar Autonomous Grand Prix) is a 1/10-scale autonomous racing contest in Japan. For its 4th edition at Gifu University we entered the RoboRacer class as team YAXXX, two of us from YAX: we turned a store-bought RC car into an autonomous racer and built its race stack. Our goal was to finish both courses without a crash, and we came home with the Student Technical Encouragement Award.</p>
+ <div class="meta"><span><b>Autonomy stack and vehicle</b> · team YAXXX, 2 people</span><span>Student Technical Encouragement Award (学生技術奨励賞), Nov 15, 2026</span></div></div>
+ ${img('img/mag_poster.jpg','Team YAXXX poster: the vehicle, the three-step autonomy pipeline, technical points and vehicle specs','Our team poster at the venue: the car, the pipeline (SLAM map, raceline with a speed plan, AMCL localisation and tracking) and the full spec.','poster')}
+ <div class="prose"><section class="s"><h2>Map once, plan the lap, then track it</h2>
+ <p>The car drives one lap slowly while LiDAR SLAM builds a 2D map. On the cleaned-up map we compute a raceline with a speed plan, fast on the straights and slower into the corners. During the race, AMCL keeps the car localised on that map and Pure Pursuit follows the raceline, with a gap follower as the alternative mode.</p>
+ <p>Safety comes first: a time-to-collision check brakes the car automatically, and the gamepad always overrides autonomy. We developed in the F1TENTH gym, then tuned the VESC speed PID and steering on the real car.</p></section></div>
+ <div class="stats"><div><b>1 file</b><span>one YAML switches the stack between mapping, qualifying and final modes</span></div><div><b>2.1–4.0 m/s</b><span>target speed range along the planned raceline</span></div><div><b>GUI only</b><span>our own control panel starts SLAM, localisation and driving from a GUI</span></div></div>
+ <div class="prose"><section class="s"><h2>From an RC car to a race car</h2>
+ <p>The base is a Traxxas Rally VXL (Slash 4x4 chassis, 1/10, 4WD) with its Velineon 3500 brushless motor, now driven by a VESC 6 MkVI on a 3S LiPo. On a home-made acrylic deck with 3D-printed mounts sit a Jetson Orin Nano Super and a Hokuyo UST-10LX 2D LiDAR; there is no camera. The software is ROS 2 Humble with f1tenth_system and our own race stack.</p></section></div>
+ ${img('img/mag_car.jpg','The 1/10 race car with its 2D LiDAR, Jetson and wiring on a Traxxas chassis','The car before the trip to Gifu.')}
+ <div class="fig wide two"><figure style="margin:0"><img src="img/mag_work.jpg" alt="Yunsang tuning the car on a laptop at the pit table, with the car beside him" loading="lazy"><figcaption>Tuning at the pit table on race day.</figcaption></figure><figure style="margin:0"><img src="img/mag_venue.jpg" alt="The gym at Gifu University with a track of orange ducting, seen from our pit table" loading="lazy"><figcaption>The track, laid out in orange ducting, from our pit table.</figcaption></figure></div>
+ ${img('img/mag_cert.jpg','Award certificate for team YAXXX from the MAGP executive committee','The certificate from the MAGP executive committee.','narrow')}
+ ${end('magp')}</div>`;
+ vis('race',$('#h'));
+}
+
+/* ---------- Mobility page ---------- */
+function mob(){
+ app.innerHTML=`<div class="hero" style="max-width:620px"><img src="img/mob_award.jpg" alt="The three team members holding the Grand Prize board at the 5th Future Mobility Industry Idea Contest ceremony, September 16, 2026" style="width:100%;border-radius:20px;display:block"></div>
+ <div class="wrap"><div class="prose lede"><h1>SDV Safety Co-processor</h1>
+ <p>Software-defined vehicles put more and more driving on one big AI computer running a general-purpose OS, so one failure or one breach can take safety and security down together. We proposed a heterogeneous safety co-processor on a separate trust domain: a μT-Kernel 3.0 board at the very end of the command line that checks, approves or rejects every control output. It won the Grand Prize at the 5th Future Mobility Industry Idea Contest, and it became the design we later built into a real car as <a href="#tron">Guardian-TRON</a>.</p>
+ <div class="meta"><span><b>Team lead</b> · 3 people</span><span>Grand Prize · ₩5M · Sep 16, 2026</span></div></div>
+ <div class="stats"><div><b>2.73 µs</b><span>mean fail-safe decision time, 37× inside the 100 µs target</span></div><div><b>99.98%</b><span>less timing jitter than the same code on Linux</span></div><div><b>50 / 50</b><span>adversarial attacks on the AI computer vetoed by the co-processor</span></div></div>
+ <div class="fig wide"><div class="panel" id="h" style="height:clamp(380px,40vw,460px)"><div class="cap">Same code, two operating systems: <b>13.1 ms worst case on Linux, 4.42 µs on μT-Kernel</b></div></div></div>
+ ${img('img/mob_paper.jpg','First page of the final paper, with title, authors and abstract in Korean','The first page of our final paper: “A Heterogeneous Safety Co-processor for Software-Defined Vehicles: An Integrated Functional-Safety and Cybersecurity Architecture Based on μT-Kernel 3.0”.','narrow')}
+ <div class="prose"><section class="s"><h2>Two trust domains, and the safe one owns the brakes</h2>
+ <p>Trust domain A is the main AI computer: a Jetson Orin Nano on Linux running a PilotNet steering network. Trust domain B is ours: an STM32N6570-DK (Cortex-M55 at 600 MHz) on μT-Kernel 3.0, connected by a 100 Hz safety-critical link. It runs three functions. A deterministic gatekeeper checks each command against a safety envelope of absolute value and rate of change, then passes it on or holds the last safe command. An intrusion detector runs an INT8 TinyML model on the Neural-ART NPU to catch CAN attacks. A root of trust covers secure boot, OTFDEC, TrustZone and RIF.</p></section></div>
+ ${img('img/mob_arch.jpg','Architecture: CARLA simulator, the Jetson Orin Nano AI computer in trust domain A, and the STM32N6570-DK safety co-processor in trust domain B with a gatekeeper, an intrusion detector and a root of trust, in front of the brake-by-wire and steer-by-wire actuators','The architecture, from our presentation. Red dashed arrows are the three threats we injected: an adversarial attack on perception, a CAN attack and tampered OTA firmware.','wide')}
+ <div class="prose"><section class="s"><h2>Tested on real hardware, in the loop</h2>
+ <p>CARLA ran on an RTX 3090 workstation, the Jetson drove from its camera feed, and every verdict came from the real STM32, timed on the board with its DWT cycle counter.</p></section></div>
+ <div class="fig wide two"><figure style="margin:0"><img src="img/mob_desk.jpg" alt="The hardware-in-the-loop bench: STM32N6570-DK and Jetson connected beside a monitor running CARLA and a laptop" loading="lazy"><figcaption>The HIL bench: the STM32N6570-DK and the Jetson, with CARLA on the monitor behind.</figcaption></figure><figure style="margin:0"><img src="img/mob_car.jpg" alt="A 1/10 test car with a Jetson, a depth camera and a LiDAR" loading="lazy"><figcaption>Our 1/10 test car.</figcaption></figure></div>
+ <div class="prose"><section class="s"><h2>Attacks that get through, and the same attacks stopped</h2>
+ <p>We injected full-lock steering into the AI computer’s output. Without the gatekeeper, the car drifted up to 2.30 m off centre and spent 128 steps out of its lane. With it, the largest deviation was 0.03 m and it never left the lane. When we attacked the perception network itself with FGSM, its steering got steadily worse as the attack grew, yet the co-processor vetoed all 50 dangerous commands. The CAN intrusion detector reached an F1 of 0.9972 in about 4.9 KB, small enough for the NPU.</p></section></div>
+ ${vid('vid/mob_attacks.mp4','Four runs in CARLA with the 3D LiDAR view: normal driving approved, an adversarial full-lock attack vetoed into fail-safe, the same attack passing once the firmware is tampered, and a slow CAN drift.')}
+ ${img('img/mob_carla.jpg','Lateral deviation over time in CARLA under adversarial steering injection: up to 2.30 m with the gatekeeper off, 0.03 m with it on','Lateral deviation under adversarial steering. Red: gatekeeper off. Green: gatekeeper on.')}
+ ${end('mobility')}</div>`;
+ const dv=document.createElement('div');dv.className='jit';$('#h').appendChild(dv);mobBars(dv);
+}
+
+/* ---------- HomeScan page ---------- */
+const PS=[['Original render (baseline)',23.45],['v1 Nuclear',21.91,1],['v2 Recolor',20.38],['v3 Back-surface',19.50],['v4 Tuned shell',20.90],['v5 Plane-fit',20.30],['v6 Plane + SH0',20.40]];
+function hs(){
+ app.innerHTML=`<div class="hero" style="max-width:560px"><img src="img/hs_viewer.jpg" alt="The whole studio apartment reconstructed in 3D in the HomeScan web viewer, seen from above" style="width:100%;border-radius:20px;display:block"></div>
+ <div class="wrap"><div class="prose lede"><h1>Zero to AI: HomeScan</h1>
+ <p>Our entry to Zero to AI, the Yonsei College of Engineering AI challenge. Studio rentals near campus are let on a few photos, so students sign for rooms they have barely seen. HomeScan turns one smartphone scan into a 3D room in the browser: you can walk through it, remove the current tenant’s furniture, place your own and check measurements. We built every stage of the pipeline ourselves.</p>
+ <div class="meta"><span><b>Team lead</b> · Voida, 3 people</span><span>Excellence Award, Zero to AI Challenge, Yonsei College of Engineering · ₩1M · Aug 2026</span></div></div>
+ <div class="fig wide"><div class="strip"><figure style="flex:0.7025 1 0"><img src="img/hs_viewer.jpg" alt="Scanned room in the viewer" loading="lazy"><figcaption>Scan and reconstruct</figcaption></figure><figure><img src="img/hs_s2.jpg" alt="Objects split out of the scene: a bag, a sink set" loading="lazy"><figcaption>Split out objects</figcaption></figure><figure><img src="img/hs_s3.jpg" alt="The wall repaired after removing a bag" loading="lazy"><figcaption>Remove and repair</figcaption></figure><figure><img src="img/hs_s4.jpg" alt="Grid of views with furniture moved and placed" loading="lazy"><figcaption>Refurnish and check</figcaption></figure></div></div>
+ <div class="fig"><div class="steps"><div><b>Scan the room</b><span>iPhone, about 7 min</span></div><div><b>Reconstruct in 3D</b><span>Gaussian Splatting</span></div><div><b>Split out objects</b><span>Text prompt → Grounding DINO + SAM2</span></div><div><b>Remove and repair</b><span>Inpaint the wall behind</span></div><div><b>Refurnish</b><span>Move, rotate, measure</span></div></div><p class="fcap">One room runs end to end in about 94 minutes on a single RTX 3090. 652 of 691 photos registered (94.4%), 2.5M Gaussians.</p></div>
+ ${cmp('img/hs_sink_a.jpg','img/hs_sink_b.jpg','Kitchen sink in the 3D scan','Drag to compare. Bottles on the sink are removed and the counter surface is filled in automatically.')}
+ <div class="prose"><section class="s"><h2>Taking objects out without leaving a hole</h2>
+ <p>A text prompt finds each object, SAM2 gives its mask in every view, and we pull out the Gaussians inside it, seven objects in this room. Removing them leaves a hole, so we tested six ways to repair the surface behind. Reassembled, the best one renders at 21.91 dB PSNR against 23.45 dB for the untouched scan: 93.6% of the original quality, and the only option with no silhouettes, smears or rainbow artefacts.</p></section></div>
+ <div class="fig"><div class="chart"><h3>“v1 Nuclear” kept 93.6% of the original render quality</h3><p class="sub">PSNR of the reassembled room against the original photos, mean over 24 views. Higher is better.</p><div class="rows" id="pc"></div></div></div>
+ ${img('img/hs_compare.jpg','Grid of renders comparing inpainting strategies from three cameras','The strategies side by side from three cameras. The same model also gives a 16-bit depth map for free, used to check that new furniture doesn’t hit walls or doors.','wide')}
+ ${cmp('img/hs_bag_a.jpg','img/hs_bag_b.jpg','Shelf corner in the 3D scan','A tenant’s bag removed from the scan, with the wall behind repaired.')}
+ 
+ ${end('homescan')}</div>`;
+ $('#pc').innerHTML=PS.map(r=>`<div class="row${r[2]?' hl':''}"><div class="lab">${r[0]}</div><div class="pair"><i class="${r[2]?'b':''}" style="width:${(r[1]-15)/9*88}%;height:16px" data-v="${r[1].toFixed(2)} dB"></i></div></div>`).join('');
+ cmpInit(app);
+}
+
+/* ---------- Publications ---------- */
+function pubs(){
+ app.innerHTML=`<div class="wrap"><div class="top"><h1>Publications</h1><p>Papers I’ve written, first or sole author.</p></div>
+ <article class="pub"><p class="venue">CVPR 2026 Workshop on Video World Models · Poster</p>
+ <h2><a href="https://openreview.net/forum?id=YP7nrrA9kr">DecomWM: Interpretable Reward Decomposition for World-Model-Based Trajectory Selection</a></h2>
+ <p class="by"><b>Yunsang Nam</b>, Jinchan Kim</p>
+ <p>End-to-end driving planners that use a BEV world model score each candidate trajectory with one number. When the planner turns cautious at high speed, that number can’t say why. DecomWM replaces the single reward head with three, for safety, progress and comfort, matching how NAVSIM’s PDM score is built. UTMR-D then watches the variance of each head and re-ranks only the uncertain one.</p>
+ <figure class="fig wide" style="margin-top:18px"><img src="img/dw_fig1.jpg" alt="DecomWM overview: camera and LiDAR to BEV encoder, trajectory candidates, BEV world model, three reward heads for safety, progress and comfort, a safety hard filter and the UTMR-D variance check" loading="lazy" style="background:#fff;padding:10px"></figure>
+ <div class="stats" style="margin-top:20px"><div><b>88.27</b><span>PDMS on NAVSIM v1 navtest (12,146 scenarios), against 88.33 for WoTE</span></div><div><b>13.7%</b><span>of steps where UTMR-D triggers a re-rank</span></div><div><b>0.996</b><span>causal accuracy of its diagnosis</span></div></div>
+ <div class="chart" style="margin-top:24px"><h3>Comfort, not progress, was the bottleneck in 67.6% of triggered steps</h3><p class="sub">Which head UTMR-D diagnosed, over its 1,660 triggered steps</p><div class="rows" id="bn"></div></div>
+ <div class="links"><a href="https://openreview.net/forum?id=YP7nrrA9kr">OpenReview ↗</a></div></article>
+ <article class="pub"><p class="venue">KRoC 2027, undergraduate paper track · Submitted, under review</p>
+ <h2>Learned Target Selection for Posture-Aware Legged-Robot Inspection under Zero-Shot Perception Errors</h2>
+ <p class="by"><b>Yunsang Nam</b> (sole author)</p>
+ <p>A quadruped inspecting machines in a warehouse or a construction site finds them with zero-shot perception (Grounding DINO + SAM 2), which also fires on things that aren’t there. A rule-based planner goes to look at every detection, false ones included. I trained a selection policy with PPO in a fast simulator to choose which detection to inspect next, then moved it unchanged to Isaac Sim with a Go2 that tilts its body to see under and around targets.</p>
+ <figure class="fig" style="margin-top:18px;max-width:640px"><img src="img/kroc_fig2.jpg" alt="Warehouse scene: (a) camera view of a forklift between racks, (b) ground-truth labels, (c) voxel models of a forklift, an excavator and a crawler dump truck with the share of surface seen with the body level, only with the body tilted, or never" loading="lazy" style="background:#fff"><figcaption>The inspection targets. Some surfaces are visible only when the robot tilts its body: 11% of the forklift, 5% of the excavator and 4% of the crawler dump truck.</figcaption></figure>
+ <figure class="fig wide"><img src="img/kroc_fig1.jpg" alt="Pipeline: zero-shot perception, candidate targets, learned selection, posture-aware scan; trained in a fast simulator with oracle labels, tested in Isaac Sim with zero-shot perception" loading="lazy" style="background:#fff"></figure>
+ <figure class="fig wide"><img src="img/kroc_fig3.jpg" alt="Two warehouse runs: the rule-based planner makes 149 visits, 107 of them to false detections, and reaches coverage 0.43; the learned policy makes 50 visits, 37 false, and reaches 0.64" loading="lazy" style="background:#fff"><figcaption>One warehouse run. Rule-based: 149 visits, 107 to false detections, coverage 0.43. Learned policy: 50 visits, 37 false, coverage 0.64.</figcaption></figure>
+ <figure class="fig wide"><img src="img/kroc_fig4.jpg" alt="Coverage over time in a warehouse and a construction site, and visits to detected objects split into real and false" loading="lazy" style="background:#fff"><figcaption>Over 6 seeds: the share of visits that went to false detections fell from 85% to 67% in the warehouse and from 31% to 10% on the construction site.</figcaption></figure>
+ </article></div>`;
+ const BN=[['Comfort (DAC · C)',67.6,1],['Safety (NC · TTC)',19.6],['Progress (EP)',12.8]];
+ $('#bn').innerHTML=BN.map(r=>`<div class="row${r[2]?' hl':''}"><div class="lab">${r[0]}</div><div class="pair"><i class="${r[2]?'b':''}" style="width:${r[1]*1.2}%;height:16px" data-v="${r[1]}%"></i></div></div>`).join('');
+}
+
+/* ---------- Roboracer page ---------- */
+const TE=[['Practice, Aug 24 evening',22.4,57.5],['Qualifying, Aug 25',39.5,172.0,1],['Retest after the fix',21.8,47.3]];
+function rr(){
+ app.innerHTML=`<div class="hero" style="max-width:620px"><img src="img/rr_pit.jpg" alt="Our pit table at BEXCO: laptops showing the track map and logs, a gamepad, the car behind and the YAX_Convex team card, with the competition screen in the background" style="width:100%;border-radius:20px;display:block"></div>
+ <div class="wrap"><div class="prose lede"><h1>Roboracer at IFAC 2026</h1>
+ <p>The 29th Roboracer Autonomous Racing Competition ran alongside the IFAC 2026 World Congress at BEXCO in Busan. Our team YAX_Convex built two 1/10-scale race cars and a ROS 2 race stack, missed qualifying because of the venue Wi-Fi, found out why from our own logs, and still reached the Round of 32 through the group stage.</p>
+ <div class="meta"><span><b>Vehicle hardware and sensor integration</b> · YAX_Convex, 3 people</span><span>Round of 32 (group stage 2–1) · BEXCO, Aug 24–27, 2026</span></div></div>
+ <div class="stats"><div><b>12.88 s</b><span>best lap over 43.0 m, an average of 3.34 m/s</span></div><div><b>5.30 m/s</b><span>top speed, about 190 km/h at full scale</span></div><div><b>45 runs</b><span>on site, about 3.25 km, every one logged</span></div></div>
+ <div class="prose"><section class="s"><h2>Two cars, built to the rulebook</h2>
+ <p>My part was the vehicles. On 1/10 RC chassis I designed and 3D-printed the deck and antenna mounts, built a power distribution board, calibrated the VESC, and integrated a Jetson Orin Nano Super, a 2D LiDAR, an IMU and wheel encoders. We prepared every rule item in advance (kill switch, the white and black detection boxes, the 4S battery, chassis size) and passed technical inspection on the first try. To test before the trip we laid out a full-size practice track in cardboard in a campus lobby.</p></section></div>
+ <div class="fig wide two"><figure style="margin:0"><img src="img/rr_cars.jpg" alt="Our two race cars with their white and black detection boxes" loading="lazy"><figcaption>Both cars with the detection boxes the rules require.</figcaption></figure><figure style="margin:0"><img src="img/rr_track.jpg" alt="A full-size practice track made of cardboard walls in a university lobby" loading="lazy"><figcaption>Our full-size cardboard practice track on campus.</figcaption></figure></div>
+ <div class="prose"><section class="s"><h2>A full race stack, running on the car</h2>
+ <p>SLAM builds the map, we clean it, and a minimum-curvature raceline is generated automatically. A particle filter (AMCL) localises the car by fusing scan matching, wheel odometry and the IMU. Speed comes from a friction-circle profile, Pure Pursuit and Stanley track the line, and MPC takes over in fast corners. Opponents and obstacles are found by subtracting the map from each scan and clustering what is left; a Frenet local planner dodges and overtakes, with Follow-the-Gap as a safety fallback. Every node runs on the Jetson, with no outside computer.</p>
+ <p>Before the race we wrote our own single-track simulator from the car’s measured mass (3.63 kg) and wheelbase (0.32 m) with a Pacejka tyre model, and trained overtaking policies in the F1TENTH Gym.</p></section></div>
+ <div class="fig wide two"><figure style="margin:0"><img src="img/rr_slam.jpg" alt="SLAM map and localisation in RViz" loading="lazy"><figcaption>SLAM mapping and localisation in RViz.</figcaption></figure><figure style="margin:0"><img src="img/rr_line.jpg" alt="Minimum-curvature raceline coloured by speed" loading="lazy"><figcaption>The minimum-curvature raceline and speed profile.</figcaption></figure></div>
+ ${img('img/rr_vesc.jpg','VESC Tool telemetry plot of motor RPM over a run','VESC Tool telemetry (RPM, current, duty) used to calibrate the speed profile.')}
+ <div class="prose"><section class="s"><h2>A new surface, re-tuned on the spot</h2>
+ <p>The urethane-coated floor gripped far better than the granite we had practised on. We measured its friction at 0.63–0.82, raised the planner’s friction coefficient from 0.45 to 0.60, and in a sweep of nine runs pushed the share of the friction budget we use from 0.7 to 1.3, just short of slipping.</p></section>
+ <section class="s"><h2>Why qualifying failed: the Wi-Fi, not the algorithm</h2>
+ <p>The car that ran cleanly in practice left the track in every qualifying run. To watch localisation we had been streaming scans, the map and transforms to a laptop over the venue Wi-Fi, which dozens of teams shared. Retransmissions and delay built up until they shook the car’s own localisation loop: the scan-matching residual, normally 0.14–0.18, rose as high as 0.66. That night we stopped depending on wireless monitoring, and the retest was back to practice level.</p></section></div>
+ <div class="fig"><div class="chart"><h3>In qualifying, the worst 5% of path error reached 172 cm, wider than the 1 m track</h3><p class="sub">Path-tracking error from our run logs. Grey: mean. Orange: 95th percentile. The dashed line is the track’s minimum width.</p><div id="te"></div></div></div>
+ <div class="fig"><div class="steps"><div><b>Aug 24</b><span>Inspection passed. Track mapped in the 5-minute session, a 44.6 m raceline rebuilt, 37 runs, tracking error 30.5 → 17.7 cm</span></div><div><b>Aug 25</b><span>Qualifying Q1–Q3 not passed. Cause traced to Wi-Fi; fixed and retested that night</span></div><div><b>Aug 26</b><span>Group stage 2–1 with no wireless monitoring; avoidance and overtaking worked against live opponents</span></div><div><b>Aug 27</b><span>Out in the Round of 32</span></div></div></div>
+ ${img('img/rr_group.jpg','Group photo at the IFAC 2026 Roboracer photo wall in Busan, with one team holding their car','At the competition photo wall, BEXCO, Busan.')}
+ ${img('img/rr_poster.jpg','The technical posters wall, with our YAX_Convex poster at top left','Our technical poster (top left), beside the other YAX team.','poster')}
+ <div class="prose"><section class="s"><h2>What we took away</h2><p>An autonomous car has to be complete on its own; it cannot lean on a radio link, even just for monitoring. And without raw logs of every run we could never have proved what went wrong.</p></section></div>
+ ${end('roboracer')}</div>`;
+ const mx=190;$('#te').innerHTML=`<div style="position:relative"><div class="rows">${TE.map(r=>`<div class="row${r[3]?' hl':''}"><div class="lab">${r[0]}</div><div class="pair"><i style="width:${r[1]/mx*90}%" data-v="${r[1]} cm"></i><i class="b" style="width:${r[2]/mx*90}%" data-v="${r[2]} cm"></i></div></div>`).join('')}</div></div><div class="row" style="margin-top:6px"><div></div><div style="position:relative;height:18px;font-size:12.5px;color:var(--acc)"><span style="position:absolute;left:${100/mx*90}%;transform:translateX(-50%);white-space:nowrap">↑ 1 m track width</span></div></div>`;
+ const pr=$('#te').querySelectorAll('.pair');pr.forEach(p=>{const l=document.createElement('b');l.style.cssText=`position:absolute;top:-4px;bottom:-4px;left:${100/mx*90}%;border-left:2px dashed var(--acc);`;p.style.position='relative';p.appendChild(l)});
+}
+
+/* ---------- router ---------- */
+const R={projects:index,roboracer:rr,publications:pubs,rudolph:rud,pac:pac,tron:tron,magp:magp,mobility:mob,homescan:hs};
+function route(){const h=location.hash.slice(1);(R[h]||index)();scrollTo(0,0);tip.style.opacity=0;
+ const p=P.find(p=>p.id===h);$('#crumb').innerHTML=p?`yunsang<span>/projects/${p.id}</span>`:h==='publications'?'yunsang<span>/publications</span>':'yunsang<span>/projects</span>';$('#np').classList.toggle('on',h!=='publications');$('#nb').classList.toggle('on',h==='publications');document.title=p?`${p.title} · Yunsang Nam`:'Yunsang Nam projects'}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
