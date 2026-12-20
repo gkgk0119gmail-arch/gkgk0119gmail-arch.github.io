@@ -190,7 +190,7 @@ const $=s=>document.querySelector(s);
 const app=$('#app');
 const GH='https://github.com/gkgk0119gmail-arch/';
 const P=[
- {id:'rudolph',title:'RUDOLPH',date:'2026-12',tag:'Ongoing',kind:'rud',
+ {id:'rudolph',title:'RUDOLPH',date:'2026-12',tag:'Ongoing',kind:'img',src:'img/rud_platform.jpg',fit:'contain',
   blurb:'A quadruped that searches an unknown building for people. Policies trained only in simulation walk the real Go2 and crouch under a hose, and a fine-tuned VLM turns a spoken tip into a probability map of where to look first.'},
  {id:'tron',title:'Guardian-TRON',date:'2026-12',tag:'Encouragement Award, Tokyo',kind:'img',src:'img/tron_stage.jpg',
   blurb:'A μT-Kernel 3.0 safety co-processor for an autonomous race car. Its own NPU sees a person and the brake command goes out 30 µs later, even when the Jetson is at 100% CPU or has frozen.'},
@@ -283,7 +283,7 @@ function jit(el){el.innerHTML=J.map(r=>`<div class="jr${r[0].startsWith('μ')?' 
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('[data-w]').forEach(e=>{e.tagName==='I'?e.style.width=e.dataset.w+'%':e.style.left=e.dataset.w+'%'})))}
 
 function vis(kind,el){if(kind==='jit'||kind==='mob'){const dv=document.createElement('div');dv.className='jit';el.appendChild(dv);kind==='jit'?jit(dv):mobBars(dv);return}
- if(kind==='img'){el.innerHTML=`<img src="${el.dataset.s}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${el.dataset.p}">`;return}
+ if(kind==='img'){el.innerHTML=`<img src="${el.dataset.s}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${el.dataset.f||'cover'};object-position:${el.dataset.p}">`;return}
  const c=document.createElement('canvas');el.appendChild(c);mount(c,kind==='rud'?drawRud:kind==='race'?drawRace:drawPac,kind==='rud'?13:kind==='race'?7:9)}
 
 /* ---------- projects index ---------- */
@@ -294,7 +294,7 @@ function index(){
  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search projects" value="${q.replace(/"/g,'&quot;')}" aria-label="Search projects"></label></div>
  <div class="grid${view==='list'?' list':''}" id="grid"></div></div>`;
  const set=()=>{const L=P.filter(p=>(p.title+p.blurb+p.tag).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==='az'?a.title.localeCompare(b.title):b.date.localeCompare(a.date));
-  const g=$('#grid');g.innerHTML=L.length?L.map(p=>`<article class="card"><a class="pic" href="#${p.id}" aria-label="${p.title}" data-k="${p.kind}" data-s="${p.src||''}" data-p="${p.pos||'50% 50%'}"></a><div><h3><a href="#${p.id}">${p.title}</a><span class="tag">${p.tag}</span></h3><p>${p.blurb}</p></div></article>`).join(''):'<p class="empty">No projects match.</p>';
+  const g=$('#grid');g.innerHTML=L.length?L.map(p=>`<article class="card"><a class="pic" href="#${p.id}" aria-label="${p.title}" data-k="${p.kind}" data-s="${p.src||''}" data-p="${p.pos||'50% 50%'}" data-f="${p.fit||'cover'}"></a><div><h3><a href="#${p.id}">${p.title}</a><span class="tag">${p.tag}</span></h3><p>${p.blurb}</p></div></article>`).join(''):'<p class="empty">No projects match.</p>';
   g.querySelectorAll('.pic').forEach(e=>vis(e.dataset.k,e))};
  set();
  const b=(id,f)=>$('#'+id).onclick=()=>{f();index()};
