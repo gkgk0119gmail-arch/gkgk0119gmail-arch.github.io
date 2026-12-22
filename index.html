@@ -64,8 +64,7 @@ header nav a:hover,header nav a.on{color:var(--ink)}
 .news{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
 .news h2,.mainc h2.sec{font-family:Inter,sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:0 0 12px}
 .news ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:14px;line-height:1.5}
-.news li b{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600}
-.news img.nl{width:18px;height:18px;object-fit:contain;background:#fff;border-radius:50%;padding:1px}
+.news li b{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .news a{color:var(--blue);text-decoration:none}.news a:hover{text-decoration:underline}
 .news button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--ink);padding:10px 0;cursor:pointer}
 .news button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -323,8 +322,8 @@ function vis(kind,el){if(kind==='jit'||kind==='mob'){const dv=document.createEle
 
 /* ---------- home: profile + projects ---------- */
 const NEWS=[
- ['Dec. 2026','Joining the <a href="https://architecture.snu.ac.kr/research/construction-engineering-management-lab">Construction Engineering &amp; Management Lab</a> at Seoul National University as a winter research intern, starting Jan. 2027.','img/logo_snu.png','Seoul National University'],
- ['Dec. 2026','<a href="#tron">Guardian-TRON</a> won the Encouragement Award (RTOS Application, Students) at the TRON Programming Contest 2026, presented at TRONSHOW in Tokyo.','img/logo_yonsei.png','Yonsei University'],
+ ['Dec. 2026','Joining the <a href="https://architecture.snu.ac.kr/research/construction-engineering-management-lab">Construction Engineering &amp; Management Lab</a> at Seoul National University as a winter research intern, starting Jan. 2027.'],
+ ['Dec. 2026','<a href="#tron">Guardian-TRON</a> won the Encouragement Award (RTOS Application, Students) at the TRON Programming Contest 2026, presented at TRONSHOW in Tokyo.'],
  ['Nov. 2026','Submitted a sole-author paper on learned target selection for legged-robot inspection to <a href="#publications">KRoC 2027</a>.'],
  ['Nov. 2026','Student Technical Encouragement Award at the 4th <a href="#magp">MAGP</a> autonomous racing competition, Gifu University, Japan.'],
  ['Oct. 2026','Top Prize (Governor of Gyeongsangbuk-do Award) at the Physical AI Challenge 2026 for <a href="#pac">zero-shot pick and place</a>.'],
@@ -338,7 +337,7 @@ const ico={
  gh:'<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg>',
  li:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>'};
 function newsHTML(){const L=showAllNews?NEWS:NEWS.slice(0,4);
- return `<ul>${L.map(n=>`<li><b>${n[2]?`<img class="nl" src="${n[2]}" alt="${n[3]}">`:''}${n[0]}</b>${n[1]}</li>`).join('')}</ul><button id="nm" aria-expanded="${showAllNews}">${showAllNews?'Show less':`See all news (${NEWS.length})`}</button>`}
+ return `<ul>${L.map(n=>`<li><b>${n[0]}</b>${n[1]}</li>`).join('')}</ul><button id="nm" aria-expanded="${showAllNews}">${showAllNews?'Show less':`See all news (${NEWS.length})`}</button>`}
 function index(){
  app.innerHTML=`<div class="wrap home"><aside class="side">
   <img class="me" src="img/me.jpg" alt="Portrait of Yunsang Nam">
