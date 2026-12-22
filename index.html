@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yunsang Nam projects</title>
+<title>Yunsang Nam</title>
 <meta name="claude:search" content="A personal robotics portfolio site with a projects gallery and one page per project. Each project opens with an animated dark panel and tells the story with photos, videos and clean interactive charts of measured results. Covers a search-and-rescue quadruped, a zero-shot pick-and-place robot arm and a real-time safety co-processor for an autonomous race car. Similar to a personal homepage or engineering portfolio.">
-<meta property="og:title" content="Yunsang Nam — Robotics projects">
+<meta property="og:title" content="Yunsang Nam — Robotics">
 <meta property="og:description" content="Quadruped search-and-rescue, zero-shot pick-and-place, real-time safety co-processors and autonomous racing. Robots I've built, and what they measured.">
 <meta property="og:image" content="https://gkgk0119gmail-arch.github.io/img/og.jpg">
 <meta property="og:url" content="https://gkgk0119gmail-arch.github.io/">
@@ -38,9 +38,10 @@ header nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 
 header nav a:hover,header nav a.on{color:var(--ink)}
 </style>
 <header><div class="wrap">
-  <a class="crumb" href="#projects" id="crumb">yunsang<span>/projects</span></a>
+  <a class="crumb" href="#" id="crumb">yunsang</a>
   <nav>
-    <a href="#projects" class="on" id="np">Projects</a>
+    <a href="#" class="on" id="na">About</a>
+    <a href="#projects" id="np">Projects</a>
     <a href="#publications" id="nb">Publications</a>
     <a href="https://github.com/gkgk0119gmail-arch">GitHub</a>
     <a href="https://www.linkedin.com/in/yunsang-nam-robotics">LinkedIn</a>
@@ -48,6 +49,38 @@ header nav a:hover,header nav a.on{color:var(--ink)}
 </div></header>
 
 <main id="app"></main>
+<style>
+.home{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-top:44px;padding-bottom:20px;align-items:start}
+.side{position:sticky;top:88px}
+.side .me{width:100%;max-width:200px;aspect-ratio:400/511;object-fit:cover;border-radius:20px;background:var(--soft)}
+.side h1{font-size:34px;margin:18px 0 2px}
+.side .ko{color:var(--mute);font-size:15px;margin:0}
+.side .role{font-size:14.5px;margin:10px 0 0;color:var(--ink)}
+.side .aff{font-size:14px;margin:2px 0 0;color:var(--mute)}
+.side ul.lk{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;font-size:14.5px}
+.side ul.lk a{color:var(--blue);text-decoration:none;display:inline-flex;gap:8px;align-items:center;word-break:break-all}
+.side ul.lk a:hover{text-decoration:underline}
+.side ul.lk svg{flex:none;color:var(--mute)}
+.news{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.news h2,.mainc h2.sec{font-family:Inter,sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:0 0 12px}
+.news ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:14px;line-height:1.5}
+.news li b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.news a{color:var(--blue);text-decoration:none}.news a:hover{text-decoration:underline}
+.news button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--ink);padding:10px 0;cursor:pointer}
+.news button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mainc section{margin-bottom:44px}
+.about p{margin:0 0 14px;font-size:16.5px;max-width:680px}
+.about a{color:var(--blue);text-decoration:none}.about a:hover{text-decoration:underline}
+.mainc .bar{margin:4px 0 26px}
+.mainc .grid{padding-bottom:0}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.plist a{color:var(--blue);text-decoration:none}.plist a:hover{text-decoration:underline}
+.plist .t{font-weight:600}.plist .t a{color:var(--ink)}
+.plist .a{color:var(--mute);font-size:15px}.plist .a b{color:var(--ink)}
+.plist .v{font-style:italic;color:var(--mute);font-size:15px}
+@media(max-width:820px){.home{grid-template-columns:1fr;gap:36px;padding-top:28px}.side{position:static;display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 20px;align-items:start}.side .me{grid-row:span 5;max-width:120px;border-radius:16px}.side h1{margin-top:0;font-size:30px}.news{grid-column:1/-1}}
+</style>
+
 
 <style>
 .top{padding:56px 0 28px}
@@ -286,20 +319,58 @@ function vis(kind,el){if(kind==='jit'||kind==='mob'){const dv=document.createEle
  if(kind==='img'){el.innerHTML=`<img src="${el.dataset.s}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${el.dataset.f||'cover'};object-position:${el.dataset.p}">`;return}
  const c=document.createElement('canvas');el.appendChild(c);mount(c,kind==='rud'?drawRud:kind==='race'?drawRace:drawPac,kind==='rud'?13:kind==='race'?7:9)}
 
-/* ---------- projects index ---------- */
+/* ---------- home: profile + projects ---------- */
+const NEWS=[
+ ['Dec. 2026','Joining the <a href="https://architecture.snu.ac.kr/research/construction-engineering-management-lab">Construction Engineering &amp; Management Lab</a> at Seoul National University (<a href="https://cbryanahn.github.io/top.html">Prof. Changbum Ryan Ahn</a>) as a winter research intern, starting Jan. 2027.'],
+ ['Dec. 2026','<a href="#tron">Guardian-TRON</a> won the Encouragement Award (RTOS Application, Students) at the TRON Programming Contest 2026, presented at TRONSHOW in Tokyo.'],
+ ['Nov. 2026','Submitted a sole-author paper on learned target selection for legged-robot inspection to <a href="#publications">KRoC 2027</a>.'],
+ ['Nov. 2026','Student Technical Encouragement Award at the 4th <a href="#magp">MAGP</a> autonomous racing competition, Gifu University, Japan.'],
+ ['Oct. 2026','Top Prize (Governor of Gyeongsangbuk-do Award) at the Physical AI Challenge 2026 for <a href="#pac">zero-shot pick and place</a>.'],
+ ['Sep. 2026','Grand Prize (Minister’s Award) at the Future Mobility Industry Idea Contest for an <a href="#mobility">SDV safety co-processor</a>.'],
+ ['Aug. 2026','Round of 32 at the <a href="#roboracer">Roboracer</a> competition at IFAC 2026, BEXCO, Busan. Finished my robotics internship at PyBrain AI.'],
+ ['Aug. 2026','Excellence Award at Zero to AI, the Yonsei College of Engineering AI challenge, for <a href="#homescan">HomeScan</a>.'],
+ ['Jun. 2026','Presented <a href="#publications">DecomWM</a> at the CVPR 2026 Workshop on Video World Models.']];
+let showAllNews=false;
+const ico={
+ mail:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ gh:'<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg>',
+ li:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>'};
+function newsHTML(){const L=showAllNews?NEWS:NEWS.slice(0,4);
+ return `<ul>${L.map(n=>`<li><b>${n[0]}</b>${n[1]}</li>`).join('')}</ul><button id="nm" aria-expanded="${showAllNews}">${showAllNews?'Show less':`See all news (${NEWS.length})`}</button>`}
 function index(){
- app.innerHTML=`<div class="wrap"><div class="top"><h1>Projects</h1><p>Robots I’ve built, and what they measured.</p></div>
- <div class="bar"><div class="seg" role="group" aria-label="View"><button id="vg" aria-pressed="${view==='gallery'}">Gallery</button><button id="vl" aria-pressed="${view==='list'}">List</button></div>
- <div class="seg" role="group" aria-label="Sort by"><button id="sd" aria-pressed="${sort==='date'}">Date</button><button id="sa" aria-pressed="${sort==='az'}">A–Z</button></div>
- <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search projects" value="${q.replace(/"/g,'&quot;')}" aria-label="Search projects"></label></div>
- <div class="grid${view==='list'?' list':''}" id="grid"></div></div>`;
+ app.innerHTML=`<div class="wrap home"><aside class="side">
+  <img class="me" src="img/me.jpg" alt="Portrait of Yunsang Nam">
+  <h1>Yunsang Nam</h1><p class="ko">남윤상</p>
+  <p class="role">Robotics · Autonomous navigation · Physical AI</p>
+  <p class="aff">Yonsei University, Seoul</p>
+  <ul class="lk"><li><a href="mailto:gkgk0119gmail@gmail.com">${ico.mail}gkgk0119gmail@gmail.com</a></li><li><a href="https://github.com/gkgk0119gmail-arch">${ico.gh}GitHub</a></li><li><a href="https://www.linkedin.com/in/yunsang-nam-robotics">${ico.li}LinkedIn</a></li></ul>
+  <div class="news"><h2>Recent news</h2><div id="newsb">${newsHTML()}</div></div>
+ </aside>
+ <div class="mainc">
+  <section class="about"><h2 class="sec">About</h2>
+   <p>Hello! I’m Yunsang Nam, a senior in Civil and Environmental Engineering at <a href="https://www.yonsei.ac.kr/en_sc/">Yonsei University</a>, graduating in August 2027. I build robots that work outside the lab: a quadruped that searches a building for people, an arm that packs objects it has never seen, and autonomous race cars whose safety does not depend on the AI computer.</p>
+   <p>I’m vice president of YAX, Yonsei’s Physical AI crew of about 30 engineering students. In summer 2026 I built the autonomy stack for picking and packing AMRs as a robotics intern at PyBrain AI. This winter I’m a research intern in <a href="https://cbryanahn.github.io/top.html">Prof. Changbum Ryan Ahn</a>’s Construction Engineering &amp; Management Lab at Seoul National University.</p>
+   <p>I’m interested in autonomous navigation, sim-to-real learning for legged robots, and bringing robots to construction sites and civil infrastructure, where my degree started.</p>
+  </section>
+  <section id="prj"><h2 class="sec">Projects</h2>
+   <div class="bar"><div class="seg" role="group" aria-label="View"><button id="vg" aria-pressed="${view==='gallery'}">Gallery</button><button id="vl" aria-pressed="${view==='list'}">List</button></div>
+   <div class="seg" role="group" aria-label="Sort by"><button id="sd" aria-pressed="${sort==='date'}">Date</button><button id="sa" aria-pressed="${sort==='az'}">A–Z</button></div>
+   <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search projects" value="${q.replace(/"/g,'&quot;')}" aria-label="Search projects"></label></div>
+   <div class="grid${view==='list'?' list':''}" id="grid"></div></section>
+  <section><h2 class="sec">Publications</h2><ul class="plist">
+   <li><div class="t"><a href="#publications">DecomWM: Interpretable Reward Decomposition for World-Model-Based Trajectory Selection</a></div><div class="a"><b>Yunsang Nam</b>, Jinchan Kim</div><div class="v">CVPR 2026 Workshop on Video World Models · Poster · <a href="https://openreview.net/forum?id=YP7nrrA9kr">OpenReview</a></div></li>
+   <li><div class="t"><a href="#publications">Learned Target Selection for Posture-Aware Legged-Robot Inspection under Zero-Shot Perception Errors</a></div><div class="a"><b>Yunsang Nam</b> (sole author)</div><div class="v">KRoC 2027, undergraduate paper track · Under review</div></li>
+  </ul></section>
+ </div></div>`;
  const set=()=>{const L=P.filter(p=>(p.title+p.blurb+p.tag).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==='az'?a.title.localeCompare(b.title):b.date.localeCompare(a.date));
   const g=$('#grid');g.innerHTML=L.length?L.map(p=>`<article class="card"><a class="pic" href="#${p.id}" aria-label="${p.title}" data-k="${p.kind}" data-s="${p.src||''}" data-p="${p.pos||'50% 50%'}" data-f="${p.fit||'cover'}"></a><div><h3><a href="#${p.id}">${p.title}</a><span class="tag">${p.tag}</span></h3><p>${p.blurb}</p></div></article>`).join(''):'<p class="empty">No projects match.</p>';
   g.querySelectorAll('.pic').forEach(e=>vis(e.dataset.k,e))};
  set();
- const b=(id,f)=>$('#'+id).onclick=()=>{f();index()};
+ const keep=f=>{const y=scrollY;f();index();scrollTo(0,y)};
+ const b=(id,f)=>$('#'+id).onclick=()=>keep(f);
  b('vg',()=>view='gallery');b('vl',()=>view='list');b('sd',()=>sort='date');b('sa',()=>sort='az');
  $('#q').oninput=e=>{q=e.target.value;set()};
+ const nb=()=>{$('#nm').onclick=()=>{showAllNews=!showAllNews;$('#newsb').innerHTML=newsHTML();nb()}};nb();
 }
 
 /* ---------- shared bits ---------- */
@@ -577,8 +648,11 @@ function rr(){
 
 /* ---------- router ---------- */
 const R={projects:index,roboracer:rr,publications:pubs,rudolph:rud,pac:pac,tron:tron,magp:magp,mobility:mob,homescan:hs};
-function route(){const h=location.hash.slice(1);(R[h]||index)();scrollTo(0,0);tip.style.opacity=0;
- const p=P.find(p=>p.id===h);$('#crumb').innerHTML=p?`yunsang<span>/projects/${p.id}</span>`:h==='publications'?'yunsang<span>/publications</span>':'yunsang<span>/projects</span>';$('#np').classList.toggle('on',h!=='publications');$('#nb').classList.toggle('on',h==='publications');document.title=p?`${p.title} · Yunsang Nam`:'Yunsang Nam projects'}
+function route(){const h=location.hash.slice(1);(R[h]||index)();tip.style.opacity=0;
+ if(h==='projects'){const e=$('#prj');scrollTo(0,e?e.getBoundingClientRect().top+scrollY-76:0)}else scrollTo(0,0);
+ const p=P.find(p=>p.id===h);$('#crumb').innerHTML=p?`yunsang<span>/projects/${p.id}</span>`:h==='publications'?'yunsang<span>/publications</span>':'yunsang';
+ const home=!p&&h!=='publications'&&h!=='projects';$('#na').classList.toggle('on',home);$('#np').classList.toggle('on',!!p||h==='projects');$('#nb').classList.toggle('on',h==='publications');
+ document.title=p?`${p.title} · Yunsang Nam`:h==='publications'?'Publications · Yunsang Nam':'Yunsang Nam'}
 addEventListener('hashchange',route);route();
 }
 </script>
