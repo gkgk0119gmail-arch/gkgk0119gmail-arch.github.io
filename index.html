@@ -234,9 +234,7 @@ const P=[
  {id:'magp',title:'MAGP Autonomous Racing',date:'2026-11',tag:'Student Technical Award, Japan',kind:'race',
   blurb:'An RC car turned into a 1/10-scale autonomous racer for the Minicar Autonomous Grand Prix at Gifu University: SLAM map, a speed-planned raceline, AMCL and Pure Pursuit, with an automatic emergency brake.'},
  {id:'mobility',title:'SDV Safety Co-processor',date:'2026-09',tag:'Grand Prize, Future Mobility',kind:'img',src:'img/mob_award.jpg',pos:'50% 62%',
-  blurb:'A μT-Kernel 3.0 co-processor that owns the brakes of a software-defined vehicle. In a hardware-in-the-loop test it decided in 2.73 µs on average and vetoed all 50 adversarial attacks.'},
- {id:'homescan',title:'Zero to AI: HomeScan',date:'2026-08',tag:'Excellence Award, Yonsei Engineering',kind:'img',src:'img/hs_card.jpg',
-  blurb:'One smartphone scan becomes a 3D room in the browser. Gaussian Splatting, text-prompted segmentation and inpainting take the current furniture out so you can place your own.'}
+  blurb:'A μT-Kernel 3.0 co-processor that owns the brakes of a software-defined vehicle. In a hardware-in-the-loop test it decided in 2.73 µs on average and vetoed all 50 adversarial attacks.'}
 ];
 let view='gallery',sort='date',q='';
 
@@ -330,7 +328,7 @@ const NEWS=[
  ['Oct. 2026','Top Prize (Governor of Gyeongsangbuk-do Award) at the Physical AI Challenge 2026 for <a href="#pac">zero-shot pick and place</a>.'],
  ['Sep. 2026','Grand Prize at the Future Mobility Industry Idea Contest for an <a href="#mobility">SDV safety co-processor</a>.'],
  ['Aug. 2026','Round of 32 at the <a href="#roboracer">Roboracer</a> competition at IFAC 2026, BEXCO, Busan. Finished my robotics internship at PyBrain AI.'],
- ['Aug. 2026','Excellence Award at Zero to AI (Yonsei Engineering) for <a href="#homescan">HomeScan</a>.'],
+ ['Aug. 2026','Excellence Award at Zero to AI, the Yonsei College of Engineering AI challenge.'],
  ['Jun. 2026','Our paper <a href="#publications">DecomWM</a> was accepted as a poster at the CVPR 2026 Workshop on Video World Models.']];
 let showAllNews=false;
 const ico={
@@ -575,83 +573,8 @@ function mob(){
  const dv=document.createElement('div');dv.className='jit';$('#h').appendChild(dv);mobBars(dv);
 }
 
-/* ---------- HomeScan page ---------- */
-const PS=[['Original render (baseline)',23.45],['v1 Nuclear',21.91,1],['v2 Recolor',20.38],['v3 Back-surface',19.50],['v4 Tuned shell',20.90],['v5 Plane-fit',20.30],['v6 Plane + SH0',20.40]];
-function hs(){
- app.innerHTML=`<div class="hero" style="max-width:560px"><img src="img/hs_viewer.jpg" alt="The whole studio apartment reconstructed in 3D in the HomeScan web viewer, seen from above" style="width:100%;border-radius:20px;display:block"></div>
- <div class="wrap"><div class="prose lede"><h1>Zero to AI: HomeScan</h1>
- <p>Our entry to Zero to AI, the Yonsei College of Engineering AI challenge. Studio rentals near campus are let on a few photos, so students sign for rooms they have barely seen. HomeScan turns one smartphone scan into a 3D room in the browser: you can walk through it, remove the current tenant’s furniture, place your own and check measurements. We built every stage of the pipeline ourselves.</p>
- <div class="meta"><span><b>Team lead</b> · Voida, 3 people</span><span>Excellence Award, Zero to AI Challenge, Yonsei College of Engineering · ₩1M · Aug 2026</span></div></div>
- <div class="fig wide"><div class="strip"><figure style="flex:0.7025 1 0"><img src="img/hs_viewer.jpg" alt="Scanned room in the viewer" loading="lazy"><figcaption>Scan and reconstruct</figcaption></figure><figure><img src="img/hs_s2.jpg" alt="Objects split out of the scene: a bag, a sink set" loading="lazy"><figcaption>Split out objects</figcaption></figure><figure><img src="img/hs_s3.jpg" alt="The wall repaired after removing a bag" loading="lazy"><figcaption>Remove and repair</figcaption></figure><figure><img src="img/hs_s4.jpg" alt="Grid of views with furniture moved and placed" loading="lazy"><figcaption>Refurnish and check</figcaption></figure></div></div>
- <div class="fig"><div class="steps"><div><b>Scan the room</b><span>iPhone, about 7 min</span></div><div><b>Reconstruct in 3D</b><span>Gaussian Splatting</span></div><div><b>Split out objects</b><span>Text prompt → Grounding DINO + SAM2</span></div><div><b>Remove and repair</b><span>Inpaint the wall behind</span></div><div><b>Refurnish</b><span>Move, rotate, measure</span></div></div><p class="fcap">One room runs end to end in about 94 minutes on a single RTX 3090. 652 of 691 photos registered (94.4%), 2.5M Gaussians.</p></div>
- ${cmp('img/hs_sink_a.jpg','img/hs_sink_b.jpg','Kitchen sink in the 3D scan','Drag to compare. Bottles on the sink are removed and the counter surface is filled in automatically.')}
- <div class="prose"><section class="s"><h2>Taking objects out without leaving a hole</h2>
- <p>A text prompt finds each object, SAM2 gives its mask in every view, and we pull out the Gaussians inside it, seven objects in this room. Removing them leaves a hole, so we tested six ways to repair the surface behind. Reassembled, the best one renders at 21.91 dB PSNR against 23.45 dB for the untouched scan: 93.6% of the original quality, and the only option with no silhouettes, smears or rainbow artefacts.</p></section></div>
- <div class="fig"><div class="chart"><h3>“v1 Nuclear” kept 93.6% of the original render quality</h3><p class="sub">PSNR of the reassembled room against the original photos, mean over 24 views. Higher is better.</p><div class="rows" id="pc"></div></div></div>
- ${img('img/hs_compare.jpg','Grid of renders comparing inpainting strategies from three cameras','The strategies side by side from three cameras. The same model also gives a 16-bit depth map for free, used to check that new furniture doesn’t hit walls or doors.','wide')}
- ${cmp('img/hs_bag_a.jpg','img/hs_bag_b.jpg','Shelf corner in the 3D scan','A tenant’s bag removed from the scan, with the wall behind repaired.')}
- 
- ${end('homescan')}</div>`;
- $('#pc').innerHTML=PS.map(r=>`<div class="row${r[2]?' hl':''}"><div class="lab">${r[0]}</div><div class="pair"><i class="${r[2]?'b':''}" style="width:${(r[1]-15)/9*88}%;height:16px" data-v="${r[1].toFixed(2)} dB"></i></div></div>`).join('');
- cmpInit(app);
-}
-
-/* ---------- Publications ---------- */
-function pubs(){
- app.innerHTML=`<div class="wrap"><div class="top"><h1>Publications</h1><p>Papers I’ve written, first or sole author.</p></div>
- <article class="pub"><p class="venue">CVPR 2026 Workshop on Video World Models · Poster</p>
- <h2><a href="https://openreview.net/forum?id=YP7nrrA9kr">DecomWM: Interpretable Reward Decomposition for World-Model-Based Trajectory Selection</a></h2>
- <p class="by"><b>Yunsang Nam</b>, Jinchan Kim</p>
- <p>End-to-end driving planners that use a BEV world model score each candidate trajectory with one number. When the planner turns cautious at high speed, that number can’t say why. DecomWM replaces the single reward head with three, for safety, progress and comfort, matching how NAVSIM’s PDM score is built. UTMR-D then watches the variance of each head and re-ranks only the uncertain one.</p>
- <figure class="fig wide" style="margin-top:18px"><img src="img/dw_fig1.jpg" alt="DecomWM overview: camera and LiDAR to BEV encoder, trajectory candidates, BEV world model, three reward heads for safety, progress and comfort, a safety hard filter and the UTMR-D variance check" loading="lazy" style="background:#fff;padding:10px"></figure>
- <div class="stats" style="margin-top:20px"><div><b>88.27</b><span>PDMS on NAVSIM v1 navtest (12,146 scenarios), against 88.33 for WoTE</span></div><div><b>13.7%</b><span>of steps where UTMR-D triggers a re-rank</span></div><div><b>0.996</b><span>causal accuracy of its diagnosis</span></div></div>
- <div class="chart" style="margin-top:24px"><h3>Comfort, not progress, was the bottleneck in 67.6% of triggered steps</h3><p class="sub">Which head UTMR-D diagnosed, over its 1,660 triggered steps</p><div class="rows" id="bn"></div></div>
- <div class="links"><a href="https://openreview.net/forum?id=YP7nrrA9kr">OpenReview ↗</a></div></article>
- <article class="pub"><p class="venue">KRoC 2027, undergraduate paper track · Submitted, under review</p>
- <h2>Learned Target Selection for Posture-Aware Legged-Robot Inspection under Zero-Shot Perception Errors</h2>
- <p class="by"><b>Yunsang Nam</b> (sole author)</p>
- <p>A quadruped inspecting machines in a warehouse or a construction site finds them with zero-shot perception (Grounding DINO + SAM 2), which also fires on things that aren’t there. A rule-based planner goes to look at every detection, false ones included. I trained a selection policy with PPO in a fast simulator to choose which detection to inspect next, then moved it unchanged to Isaac Sim with a Go2 that tilts its body to see under and around targets.</p>
- <figure class="fig" style="margin-top:18px;max-width:640px"><img src="img/kroc_fig2.jpg" alt="Warehouse scene: (a) camera view of a forklift between racks, (b) ground-truth labels, (c) voxel models of a forklift, an excavator and a crawler dump truck with the share of surface seen with the body level, only with the body tilted, or never" loading="lazy" style="background:#fff"><figcaption>The inspection targets. Some surfaces are visible only when the robot tilts its body: 11% of the forklift, 5% of the excavator and 4% of the crawler dump truck.</figcaption></figure>
- <figure class="fig wide"><img src="img/kroc_fig1.jpg" alt="Pipeline: zero-shot perception, candidate targets, learned selection, posture-aware scan; trained in a fast simulator with oracle labels, tested in Isaac Sim with zero-shot perception" loading="lazy" style="background:#fff"></figure>
- <figure class="fig wide"><img src="img/kroc_fig3.jpg" alt="Two warehouse runs: the rule-based planner makes 149 visits, 107 of them to false detections, and reaches coverage 0.43; the learned policy makes 50 visits, 37 false, and reaches 0.64" loading="lazy" style="background:#fff"><figcaption>One warehouse run. Rule-based: 149 visits, 107 to false detections, coverage 0.43. Learned policy: 50 visits, 37 false, coverage 0.64.</figcaption></figure>
- <figure class="fig wide"><img src="img/kroc_fig4.jpg" alt="Coverage over time in a warehouse and a construction site, and visits to detected objects split into real and false" loading="lazy" style="background:#fff"><figcaption>Over 6 seeds: the share of visits that went to false detections fell from 85% to 67% in the warehouse and from 31% to 10% on the construction site.</figcaption></figure>
- </article></div>`;
- const BN=[['Comfort (DAC · C)',67.6,1],['Safety (NC · TTC)',19.6],['Progress (EP)',12.8]];
- $('#bn').innerHTML=BN.map(r=>`<div class="row${r[2]?' hl':''}"><div class="lab">${r[0]}</div><div class="pair"><i class="${r[2]?'b':''}" style="width:${r[1]*1.2}%;height:16px" data-v="${r[1]}%"></i></div></div>`).join('');
-}
-
-/* ---------- Roboracer page ---------- */
-const TE=[['Practice, Aug 24 evening',22.4,57.5],['Qualifying, Aug 25',39.5,172.0,1],['Retest after the fix',21.8,47.3]];
-function rr(){
- app.innerHTML=`<div class="hero" style="max-width:620px"><img src="img/rr_pit.jpg" alt="Our pit table at BEXCO: laptops showing the track map and logs, a gamepad, the car behind and the YAX_Convex team card, with the competition screen in the background" style="width:100%;border-radius:20px;display:block"></div>
- <div class="wrap"><div class="prose lede"><h1>Roboracer at IFAC 2026</h1>
- <p>The 29th Roboracer Autonomous Racing Competition ran alongside the IFAC 2026 World Congress at BEXCO in Busan. Our team YAX_Convex built two 1/10-scale race cars and a ROS 2 race stack, missed qualifying because of the venue Wi-Fi, found out why from our own logs, and still reached the Round of 32 through the group stage.</p>
- <div class="meta"><span><b>Vehicle hardware and sensor integration</b> · YAX_Convex, 3 people</span><span>Round of 32 (group stage 2–1) · BEXCO, Aug 24–27, 2026</span></div></div>
- <div class="stats"><div><b>12.88 s</b><span>best lap over 43.0 m, an average of 3.34 m/s</span></div><div><b>5.30 m/s</b><span>top speed, about 190 km/h at full scale</span></div><div><b>45 runs</b><span>on site, about 3.25 km, every one logged</span></div></div>
- <div class="prose"><section class="s"><h2>Two cars, built to the rulebook</h2>
- <p>My part was the vehicles. On 1/10 RC chassis I designed and 3D-printed the deck and antenna mounts, built a power distribution board, calibrated the VESC, and integrated a Jetson Orin Nano Super, a 2D LiDAR, an IMU and wheel encoders. We prepared every rule item in advance (kill switch, the white and black detection boxes, the 4S battery, chassis size) and passed technical inspection on the first try. To test before the trip we laid out a full-size practice track in cardboard in a campus lobby.</p></section></div>
- <div class="fig wide two"><figure style="margin:0"><img src="img/rr_cars.jpg" alt="Our two race cars with their white and black detection boxes" loading="lazy"><figcaption>Both cars with the detection boxes the rules require.</figcaption></figure><figure style="margin:0"><img src="img/rr_track.jpg" alt="A full-size practice track made of cardboard walls in a university lobby" loading="lazy"><figcaption>Our full-size cardboard practice track on campus.</figcaption></figure></div>
- <div class="prose"><section class="s"><h2>A full race stack, running on the car</h2>
- <p>SLAM builds the map, we clean it, and a minimum-curvature raceline is generated automatically. A particle filter (AMCL) localises the car by fusing scan matching, wheel odometry and the IMU. Speed comes from a friction-circle profile, Pure Pursuit and Stanley track the line, and MPC takes over in fast corners. Opponents and obstacles are found by subtracting the map from each scan and clustering what is left; a Frenet local planner dodges and overtakes, with Follow-the-Gap as a safety fallback. Every node runs on the Jetson, with no outside computer.</p>
- <p>Before the race we wrote our own single-track simulator from the car’s measured mass (3.63 kg) and wheelbase (0.32 m) with a Pacejka tyre model, and trained overtaking policies in the F1TENTH Gym.</p></section></div>
- <div class="fig wide two"><figure style="margin:0"><img src="img/rr_slam.jpg" alt="SLAM map and localisation in RViz" loading="lazy"><figcaption>SLAM mapping and localisation in RViz.</figcaption></figure><figure style="margin:0"><img src="img/rr_line.jpg" alt="Minimum-curvature raceline coloured by speed" loading="lazy"><figcaption>The minimum-curvature raceline and speed profile.</figcaption></figure></div>
- ${img('img/rr_vesc.jpg','VESC Tool telemetry plot of motor RPM over a run','VESC Tool telemetry (RPM, current, duty) used to calibrate the speed profile.')}
- <div class="prose"><section class="s"><h2>A new surface, re-tuned on the spot</h2>
- <p>The urethane-coated floor gripped far better than the granite we had practised on. We measured its friction at 0.63–0.82, raised the planner’s friction coefficient from 0.45 to 0.60, and in a sweep of nine runs pushed the share of the friction budget we use from 0.7 to 1.3, just short of slipping.</p></section>
- <section class="s"><h2>Why qualifying failed: the Wi-Fi, not the algorithm</h2>
- <p>The car that ran cleanly in practice left the track in every qualifying run. To watch localisation we had been streaming scans, the map and transforms to a laptop over the venue Wi-Fi, which dozens of teams shared. Retransmissions and delay built up until they shook the car’s own localisation loop: the scan-matching residual, normally 0.14–0.18, rose as high as 0.66. That night we stopped depending on wireless monitoring, and the retest was back to practice level.</p></section></div>
- <div class="fig"><div class="chart"><h3>In qualifying, the worst 5% of path error reached 172 cm, wider than the 1 m track</h3><p class="sub">Path-tracking error from our run logs. Grey: mean. Orange: 95th percentile. The dashed line is the track’s minimum width.</p><div id="te"></div></div></div>
- <div class="fig"><div class="steps"><div><b>Aug 24</b><span>Inspection passed. Track mapped in the 5-minute session, a 44.6 m raceline rebuilt, 37 runs, tracking error 30.5 → 17.7 cm</span></div><div><b>Aug 25</b><span>Qualifying Q1–Q3 not passed. Cause traced to Wi-Fi; fixed and retested that night</span></div><div><b>Aug 26</b><span>Group stage 2–1 with no wireless monitoring; avoidance and overtaking worked against live opponents</span></div><div><b>Aug 27</b><span>Out in the Round of 32</span></div></div></div>
- ${img('img/rr_group.jpg','Group photo at the IFAC 2026 Roboracer photo wall in Busan, with one team holding their car','At the competition photo wall, BEXCO, Busan.')}
- ${img('img/rr_poster.jpg','The technical posters wall, with our YAX_Convex poster at top left','Our technical poster (top left), beside the other YAX team.','poster')}
- <div class="prose"><section class="s"><h2>What we took away</h2><p>An autonomous car has to be complete on its own; it cannot lean on a radio link, even just for monitoring. And without raw logs of every run we could never have proved what went wrong.</p></section></div>
- ${end('roboracer')}</div>`;
- const mx=190;$('#te').innerHTML=`<div style="position:relative"><div class="rows">${TE.map(r=>`<div class="row${r[3]?' hl':''}"><div class="lab">${r[0]}</div><div class="pair"><i style="width:${r[1]/mx*90}%" data-v="${r[1]} cm"></i><i class="b" style="width:${r[2]/mx*90}%" data-v="${r[2]} cm"></i></div></div>`).join('')}</div></div><div class="row" style="margin-top:6px"><div></div><div style="position:relative;height:18px;font-size:12.5px;color:var(--acc)"><span style="position:absolute;left:${100/mx*90}%;transform:translateX(-50%);white-space:nowrap">↑ 1 m track width</span></div></div>`;
- const pr=$('#te').querySelectorAll('.pair');pr.forEach(p=>{const l=document.createElement('b');l.style.cssText=`position:absolute;top:-4px;bottom:-4px;left:${100/mx*90}%;border-left:2px dashed var(--acc);`;p.style.position='relative';p.appendChild(l)});
-}
-
 /* ---------- router ---------- */
-const R={projects:index,roboracer:rr,publications:pubs,rudolph:rud,pac:pac,tron:tron,magp:magp,mobility:mob,homescan:hs};
+const R={projects:index,roboracer:rr,publications:pubs,rudolph:rud,pac:pac,tron:tron,magp:magp,mobility:mob};
 function route(){const h=location.hash.slice(1);(R[h]||index)();tip.style.opacity=0;
  if(h==='projects'){const e=$('#prj');scrollTo(0,e?e.getBoundingClientRect().top+scrollY-76:0)}else scrollTo(0,0);
  const p=P.find(p=>p.id===h);$('#crumb').innerHTML=p?`yunsang<span>/projects/${p.id}</span>`:h==='publications'?'yunsang<span>/publications</span>':'yunsang';
